@@ -2,23 +2,33 @@ import json
 
 import pytest
 
-from chartsense.config import RAW_DIR
+from chartsense.config import RAW_DIR, GenConfig
+from chartsense.data.generate import generate
 from chartsense.deid.scrub import assert_clean, detect, scrub
 
 
-def _sample_notes(n=25):
-    with (RAW_DIR / "notes.jsonl").open() as fh:
-        return [json.loads(next(fh)) for _ in range(n)]
+@pytest.fixture(scope="module")
+def notes():
+    """Notes to scrub: the generated corpus if present, otherwise a fresh sample.
+
+    The suite must pass on a clean clone, where data/raw/ does not exist yet
+    because it is generated rather than committed.
+    """
+    path = RAW_DIR / "notes.jsonl"
+    if path.exists():
+        with path.open() as fh:
+            return [json.loads(line) for line, _ in zip(fh, range(25))]
+    return generate(GenConfig(n_patients=25, seed=101))[1]
 
 
-def test_gold_spans_are_consistent_with_text():
-    for note in _sample_notes():
+def test_gold_spans_are_consistent_with_text(notes):
+    for note in notes:
         for s in note["phi_spans"]:
             assert note["text"][s["start"]:s["end"]] == s["text"]
 
 
-def test_no_identifier_survives_scrubbing():
-    for note in _sample_notes():
+def test_no_identifier_survives_scrubbing(notes):
+    for note in notes:
         result = scrub(note["text"])
         assert_clean(result.text, result.mapping)
         for span in note["phi_spans"]:
