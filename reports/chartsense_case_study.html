@@ -1,0 +1,579 @@
+<title>ChartSense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F1F3F0; --surface:#FBFCFA; --sunk:#E9ECE6;
+  --ink:#141B18; --ink-2:#3C4842; --muted:#63706A; --rule:#D9DED7;
+  --redact:#141B18; --redact-ink:#F1F3F0;
+  --mark:#F3E2A6; --mark-ink:#4A3B08;
+  --s1:#00805C; --s2:#C07A05; --s3:#5A5FA8;
+  --grid:#E2E6E0;
+  --shadow:0 1px 2px rgba(20,27,24,.06), 0 8px 24px -18px rgba(20,27,24,.35);
+  --measure:66ch; --wide:1120px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1211; --surface:#161B19; --sunk:#1C2320;
+    --ink:#E8EDE9; --ink-2:#C2CCC7; --muted:#94A09A; --rule:#28312D;
+    --redact:#E8EDE9; --redact-ink:#0E1211;
+    --mark:#4B3F16; --mark-ink:#F3E2A6;
+    --s1:#2FA783; --s2:#BC8718; --s3:#7F84CC;
+    --grid:#232B27;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1211; --surface:#161B19; --sunk:#1C2320;
+  --ink:#E8EDE9; --ink-2:#C2CCC7; --muted:#94A09A; --rule:#28312D;
+  --redact:#E8EDE9; --redact-ink:#0E1211;
+  --mark:#4B3F16; --mark-ink:#F3E2A6;
+  --s1:#2FA783; --s2:#BC8718; --s3:#7F84CC;
+  --grid:#232B27;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -18px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16.5px; line-height:1.62; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--wide); margin:0 auto; padding:0 24px}
+.col{max-width:var(--measure)}
+h1,h2,h3{font-family:Newsreader,Georgia,"Times New Roman",serif; text-wrap:balance; margin:0}
+p{margin:0}
+a{color:var(--ink); text-underline-offset:3px; text-decoration-color:var(--s1)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--s1); outline-offset:3px; border-radius:2px}
+
+/* ---------- masthead ---------- */
+.masthead{border-bottom:1px solid var(--rule); background:var(--surface)}
+.masthead .wrap{display:flex; flex-wrap:wrap; gap:20px 32px; align-items:flex-end;
+  justify-content:space-between; padding-top:38px; padding-bottom:26px}
+.brand{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap}
+.brand h1{font-size:40px; font-weight:600; letter-spacing:-.015em}
+.brand .kicker{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--muted)}
+.byline{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted);
+  display:flex; gap:18px; flex-wrap:wrap; align-items:center}
+.byline a{color:var(--muted)}
+.deck{padding:34px 0 6px}
+.deck p{font-family:Newsreader,Georgia,serif; font-size:23px; line-height:1.5; color:var(--ink-2)}
+.deck p+p{margin-top:16px; font-size:19px}
+.deck em{font-style:italic}
+
+/* ---------- stat strip ---------- */
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:1px; background:var(--rule); border:1px solid var(--rule);
+  margin:40px 0 8px; box-shadow:var(--shadow)}
+.stat{background:var(--surface); padding:20px 20px 18px}
+.stat .k{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted)}
+.stat .v{font-family:Newsreader,Georgia,serif; font-size:38px; line-height:1.05;
+  margin-top:10px; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+.stat .v small{font-size:19px; color:var(--muted); font-family:"IBM Plex Sans",sans-serif}
+.stat .d{font-size:13.5px; color:var(--muted); margin-top:8px; line-height:1.45}
+.stat.accent .v{color:var(--s1)}
+
+/* ---------- sections ---------- */
+section{padding:56px 0}
+section+section{border-top:1px solid var(--rule)}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:12px}
+.eyebrow .num{color:var(--s1); font-weight:500}
+.eyebrow::after{content:""; flex:1; height:1px; background:var(--rule)}
+h2{font-size:30px; font-weight:500; letter-spacing:-.01em; margin:18px 0 14px}
+h3{font-size:19px; font-weight:600; margin:30px 0 8px}
+section .col p+p{margin-top:14px}
+section .col p{color:var(--ink-2)}
+.note-inline{font-size:14px; color:var(--muted); margin-top:14px; padding-left:14px;
+  border-left:2px solid var(--rule)}
+
+/* ---------- note viewer ---------- */
+.viewer{margin-top:26px; border:1px solid var(--rule); background:var(--surface);
+  box-shadow:var(--shadow)}
+.viewer-bar{display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+  justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--rule);
+  background:var(--sunk)}
+.seg{display:flex; border:1px solid var(--rule); background:var(--surface)}
+.seg button{appearance:none; border:0; background:transparent; cursor:pointer;
+  font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted); padding:8px 14px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+.viewer-meta{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--muted)}
+.note{margin:0; padding:22px 20px; font-family:"IBM Plex Mono",monospace;
+  font-size:12.6px; line-height:1.75; white-space:pre-wrap; overflow-x:auto; color:var(--ink-2)}
+.phi{background:color-mix(in srgb, var(--s2) 18%, transparent);
+  box-shadow:inset 0 -1.5px 0 var(--s2); color:var(--ink); padding:0 2px}
+.tok{color:var(--s3); background:color-mix(in srgb, var(--s3) 12%, transparent); padding:0 3px}
+.ev{background:var(--mark); color:var(--mark-ink); padding:1px 3px; border-radius:2px}
+.miss{text-decoration:underline wavy var(--s2); text-underline-offset:4px}
+.findings{display:flex; flex-wrap:wrap; gap:8px; padding:0 20px 20px}
+.chip{display:inline-flex; align-items:center; gap:8px; font-family:"IBM Plex Mono",monospace;
+  font-size:11.5px; padding:6px 10px; border:1px solid var(--rule); background:var(--sunk);
+  color:var(--ink-2)}
+.chip b{font-weight:500}
+.chip .dot{width:7px; height:7px; border-radius:50%; background:var(--s1)}
+.chip.missed .dot{background:var(--s2)}
+.chip.missed{border-color:var(--s2)}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto; margin-top:22px; border:1px solid var(--rule); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px}
+caption{text-align:left; font-family:"IBM Plex Mono",monospace; font-size:11px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  padding:14px 16px 0}
+th,td{padding:11px 16px; text-align:right; border-top:1px solid var(--rule);
+  font-variant-numeric:tabular-nums; white-space:nowrap}
+th:first-child,td:first-child{text-align:left; white-space:normal}
+thead th{border-top:0; font-family:"IBM Plex Mono",monospace; font-size:10.5px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:400}
+tbody tr:hover{background:var(--sunk)}
+td.hi{color:var(--s1); font-weight:500}
+td.dim{color:var(--muted)}
+
+/* ---------- charts ---------- */
+.figs{display:grid; gap:28px; align-items:start; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); margin-top:26px}
+figure{margin:0; border:1px solid var(--rule); background:var(--surface); padding:18px 18px 12px;
+  box-shadow:var(--shadow)}
+figcaption{font-size:13px; color:var(--muted); margin-top:10px; line-height:1.45}
+.figtitle{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted)}
+.legend{display:flex; gap:16px; flex-wrap:wrap; margin-top:12px; font-size:12.5px; color:var(--ink-2)}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.legend i{width:11px; height:11px; border-radius:2px; display:inline-block}
+svg{display:block; width:100%; height:auto; overflow:visible}
+svg text{font-family:"IBM Plex Mono",monospace; font-size:10px; fill:var(--muted)}
+svg .axis{stroke:var(--grid); stroke-width:1}
+svg .val{fill:var(--ink); font-size:10.5px}
+.tip{position:fixed; z-index:20; pointer-events:none; opacity:0; transition:opacity .12s;
+  background:var(--ink); color:var(--paper); font-family:"IBM Plex Mono",monospace;
+  font-size:11.5px; line-height:1.5; padding:7px 10px; border-radius:3px; max-width:260px}
+.tip b{font-weight:500}
+
+/* ---------- callout ---------- */
+.callout{margin-top:26px; border-left:3px solid var(--s2); background:var(--surface);
+  padding:18px 20px}
+.callout .lbl{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--s2)}
+.callout p{margin-top:8px; color:var(--ink-2); font-size:15px}
+
+/* ---------- limitations ---------- */
+.limits{display:grid; gap:1px; background:var(--rule); border:1px solid var(--rule);
+  margin-top:24px; grid-template-columns:repeat(auto-fit,minmax(228px,1fr))}
+.limit{background:var(--surface); padding:18px 20px}
+.limit h4{margin:0 0 6px; font-family:"IBM Plex Sans",sans-serif; font-size:14px; font-weight:600}
+.limit p{font-size:13.5px; color:var(--muted); line-height:1.55}
+
+pre.cmd{margin:22px 0 0; background:var(--ink); color:var(--paper); padding:16px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:12.5px; overflow-x:auto; line-height:1.7}
+pre.cmd .c{color:color-mix(in srgb, var(--paper) 55%, transparent)}
+
+footer{border-top:1px solid var(--rule); background:var(--surface); padding:34px 0 46px;
+  font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted)}
+footer .wrap{display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between}
+
+@media (max-width:640px){
+  .brand h1{font-size:32px}
+  .deck p{font-size:19.5px}
+  .stat .v{font-size:31px}
+  h2{font-size:25px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">
+      <h1>ChartSense</h1>
+      <span class="kicker">clinical note intelligence</span>
+    </div>
+    <div class="byline">
+      <span>Zarif Nomanee</span>
+      <a href="https://github.com/zuhreef">github.com/zuhreef</a>
+      <span id="build">synthetic cohort · seeded run</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="deck col">
+    <p>A data warehouse knows what was <em>coded</em>. It has no idea that the patient
+    being discharged today has nobody at home, no ride to the follow-up appointment,
+    and has been splitting pills to make the month.</p>
+    <p>ChartSense pulls those factors out of discharge notes without letting a single
+    identifier past the trust boundary, then measures what they are worth to a
+    30-day readmission model — against a structured-only baseline and against a
+    perfect-extraction ceiling.</p>
+  </div>
+
+  <div class="stats" id="stats"></div>
+  <p class="note-inline col">Every number on this page is written by <code>make all</code> into
+  <code>reports/*.json</code> and read straight from that run. The cohort is synthetic and
+  generated by this repo — no real patient data is involved anywhere.</p>
+
+  <section id="pipeline">
+    <div class="eyebrow"><span class="num">01</span><span>one note, three stages</span></div>
+    <div class="col">
+      <h2>What the pipeline does to a note</h2>
+      <p>This is a real note from the held-out split. Switch between what the chart says,
+      what the model is allowed to see, and what the extractor got back.</p>
+    </div>
+    <div class="viewer">
+      <div class="viewer-bar">
+        <div class="seg" role="group" aria-label="Note view">
+          <button type="button" data-view="raw" aria-pressed="true">As written</button>
+          <button type="button" data-view="scrubbed" aria-pressed="false">De-identified</button>
+          <button type="button" data-view="extracted" aria-pressed="false">Extracted</button>
+        </div>
+        <div class="viewer-meta" id="viewer-meta"></div>
+      </div>
+      <pre class="note" id="note"></pre>
+      <div class="findings" id="findings" hidden></div>
+    </div>
+    <div class="callout col">
+      <div class="lbl">the miss is the point</div>
+      <p>The rule tier reads <code>Pill count on admission was inconsistent with the
+      prescribed schedule</code> as nothing at all. It is a paraphrase held out of training
+      on purpose, and it is the single reason this project has a third extraction tier.</p>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="eyebrow"><span class="num">02</span><span>the privacy gate</span></div>
+    <div class="col">
+      <h2>Scoring a de-identifier on your own templates proves nothing</h2>
+      <p>The scrubber covers the Safe Harbor identifiers these notes contain — names,
+      MRNs, member IDs, SSNs, dates, phones, emails, URLs, addresses, facility names,
+      and ages over 89, which Safe Harbor treats as identifiers in their own right.
+      It reads the labelled header fields first, then propagates those literals through
+      the narrative, which is what catches <code>Marcus was admitted overnight</code>.</p>
+      <p>Then it gets tested against a second corpus written to break it: different
+      field labels, five date formats, five phone formats, <code>Last, First</code> ordering,
+      signature blocks, nicknames, and identifiers that appear only in prose.</p>
+    </div>
+    <div class="tablewrap">
+      <table id="deid-table"><caption>de-identification · relaxed entity recall</caption></table>
+    </div>
+    <p class="note-inline col">The first version passed the templated corpus perfectly and
+    leaked an identifier in 99.5% of adversarial notes. That gap — not the final row — is
+    why the adversarial corpus exists, and it is kept in the repo as
+    <code>deid_eval_v1_rules_only.json</code>.</p>
+  </section>
+
+  <section id="extraction">
+    <div class="eyebrow"><span class="num">03</span><span>extraction</span></div>
+    <div class="col">
+      <h2>Where a bag of n-grams quietly falls apart</h2>
+      <p>Nine discharge-planning factors per note, each with a verbatim evidence span,
+      returned through one validated schema no matter which tier produced it. Thirty
+      percent of test notes are written with paraphrases held out of training entirely.</p>
+    </div>
+    <div class="figs">
+      <figure>
+        <div class="figtitle">macro F1 by phrasing familiarity</div>
+        <div id="chart-extraction"></div>
+        <div class="legend">
+          <span><i style="background:var(--s1)"></i>phrasing seen in training</span>
+          <span><i style="background:var(--s2)"></i>held-out phrasing</span>
+        </div>
+        <figcaption id="cap-extraction"></figcaption>
+      </figure>
+      <figure>
+        <div class="figtitle">negation, the trust-breaker</div>
+        <pre class="note" style="padding:14px 0 4px" id="negation-demo"></pre>
+        <figcaption>A keyword matcher marks the first line as active substance use.
+        Cues are matched per sentence and suppressed when a negation trigger governs them;
+        five of these are pinned in the test suite.</figcaption>
+      </figure>
+    </div>
+    <p class="note-inline col">Tier 3 sends the factor list to Claude as a <em>tool input
+    schema</em>, so the model returns a typed object rather than prose to be parsed; a
+    malformed response is retried once and then degraded to tier 1 instead of dropped.
+    Its column stays empty here on purpose — it fills in when someone with an API key runs
+    <code>make llm-eval</code>, and inventing the number would defeat the ablation.</p>
+  </section>
+
+  <section id="model">
+    <div class="eyebrow"><span class="num">04</span><span>what the notes are worth</span></div>
+    <div class="col">
+      <h2>Priced against a baseline and a ceiling</h2>
+      <p>Gradient boosting and penalised logistic regression are both cross-validated on
+      the training split; the winner is isotonically calibrated, because the output is read
+      as a risk, not a rank. The same protocol runs over all three feature sets.</p>
+    </div>
+    <div class="figs">
+      <figure>
+        <div class="figtitle">ROC · held-out split</div>
+        <div id="chart-roc"></div>
+        <div class="legend" id="legend-roc"></div>
+        <figcaption id="cap-roc"></figcaption>
+      </figure>
+      <figure>
+        <div class="figtitle">readmissions caught at 10% review capacity</div>
+        <div id="chart-capture"></div>
+        <figcaption id="cap-capture"></figcaption>
+      </figure>
+    </div>
+    <div class="tablewrap">
+      <table id="model-table"><caption>30-day readmission · held-out encounters</caption></table>
+    </div>
+    <div class="callout col">
+      <div class="lbl">calibration, unsmoothed</div>
+      <p id="calib-text"></p>
+    </div>
+  </section>
+
+  <section id="equity">
+    <div class="eyebrow"><span class="num">05</span><span>threshold policy</span></div>
+    <div class="col">
+      <h2>A single cut-point is a decision nobody makes on purpose</h2>
+      <p>Older patients score higher, so at a fixed review capacity they absorb the
+      outreach and younger patients get almost none of it. Allocating the same total
+      capacity proportionally within each age band closes most of the gap. The cost is
+      real and small, and it belongs in front of the person who owns the staffing.</p>
+    </div>
+    <figure style="margin-top:26px">
+      <div class="figtitle">sensitivity by age band at 10% capacity</div>
+      <div id="chart-equity"></div>
+      <div class="legend">
+        <span><i style="background:var(--s2)"></i>global threshold</span>
+        <span><i style="background:var(--s1)"></i>per-group thresholds</span>
+      </div>
+      <figcaption id="cap-equity"></figcaption>
+    </figure>
+  </section>
+
+  <section id="limits">
+    <div class="eyebrow"><span class="num">06</span><span>what this is not</span></div>
+    <div class="col"><h2>Honest limitations</h2></div>
+    <div class="limits">
+      <div class="limit"><h4>The data is synthetic</h4><p>The generator injects the note
+      signal, so the AUROC gain measures that the pipeline recovers signal that was put
+      there — not that social determinants are worth that much in your hospital.</p></div>
+      <div class="limit"><h4>The de-identifier is graded on its own homework</h4>
+      <p>A real deployment is scored against annotated clinical text and would not score
+      1.000. Ship it behind a sampled human audit queue.</p></div>
+      <div class="limit"><h4>No temporal validation</h4><p>A random split flatters every
+      readmission model. A real one is validated forward in time and re-checked for drift.</p></div>
+      <div class="limit"><h4>Not a clinical decision tool</h4><p>It ranks discharges for
+      human outreach and is evaluated as a triage aid, never as a diagnosis.</p></div>
+    </div>
+    <pre class="cmd"><span class="c"># reproduces every number on this page, no API key required</span>
+git clone https://github.com/zuhreef/chartsense &amp;&amp; cd chartsense
+pip install -e ".[dev]"
+make all
+make test    <span class="c"># 32 tests</span></pre>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ChartSense · synthetic data only · MIT</span>
+    <span id="foot-meta"></span>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="status"></div>
+<script id="cs-data" type="application/json">{"meta": {"build": "12,000 synthetic encounters \u00b7 seeded run", "foot": "generated from reports/*.json \u00b7 extraction tier: rules"}, "stats": [{"k": "note features add", "v": "+0.049", "unit": "AUROC", "d": "paired bootstrap 95% CI +0.028 to +0.070 on 3,623 held-out encounters", "accent": true}, {"k": "readmissions caught @ 10% capacity", "v": "20.1\u219226.3", "unit": "%", "d": "same staffing, 45% precision, 2.6\u00d7 lift over random"}, {"k": "identifiers leaked", "v": "0", "unit": "/ 6,236", "d": "held-out adversarial corpus, after the pattern-only version leaked one in 99.5% of notes"}, {"k": "n-gram tier on unseen phrasing", "v": "0.007", "unit": "macro F1", "d": "the same model scores 1.000 on wording it saw in training"}], "note": {"raw": "<span class=\"phi\">Grandview Memorial Hospital<\/span>\nDISCHARGE SUMMARY\n\nPatient: <span class=\"phi\">Omar Okonkwo<\/span>    MRN: <span class=\"phi\">9861682<\/span>\nDOB: <span class=\"phi\">05/09/1972<\/span>    Age/Sex: 54 M\nAdmit: <span class=\"phi\">08/08/2025<\/span>    Discharge: <span class=\"phi\">08/14/2025<\/span>\nAttending: <span class=\"phi\">Dr. Elaine Ruiz<\/span>    Callback: <span class=\"phi\">(213) 555-0165<\/span>\nAddress: <span class=\"phi\">4558 Sycamore Ct, Inglewood, CA 90302<\/span>\nMember ID: <span class=\"phi\">B59959201<\/span>    Portal: <span class=\"phi\">o.okonkwo53@example.com<\/span>\n\nPRINCIPAL DIAGNOSIS: COPD exacerbation (J44.1)\n\nHOSPITAL COURSE:\n<span class=\"phi\">Omar<\/span> was admitted through the emergency department with copd exacerbation and treated over a 6-day stay. Discharge labs: creatinine 1.44 mg/dL, hemoglobin 12.8 g/dL, sodium 134 mmol/L, albumin 3.3 g/dL. Vitals at discharge were 115/66 mmHg, HR 102. Care was reviewed with <span class=\"phi\">Dr. Elaine Ruiz<\/span> prior to discharge.\n\nSOCIAL HISTORY AND DISCHARGE PLANNING:\n- No falls reported in the past year.\n- Missed two prior appointments because she could not get a ride.\n- A home health aide visits four days a week and will supervise the new regimen.\n- Pill count on admission was inconsistent with the prescribed schedule.\n- Denies food insecurity.\n\nDISCHARGE MEDICATIONS: 8 medications reconciled at discharge.\nDISPOSITION: Home.\n\nFOLLOW-UP:\nClinic follow-up in 11 days. Patient may call <span class=\"phi\">(310) 555-0537<\/span> with questions. Summary routed to <span class=\"phi\">Dr. Elaine Ruiz<\/span>.\n", "scrubbed": "<span class=\"tok\">[HOSPITAL_1]<\/span>\nDISCHARGE SUMMARY\n\nPatient: <span class=\"tok\">[NAME_1]<\/span>    MRN: <span class=\"tok\">[MRN_1]<\/span>\nDOB: <span class=\"tok\">[DATE_1]<\/span>    Age/Sex: 54 M\nAdmit: <span class=\"tok\">[DATE_2]<\/span>    Discharge: <span class=\"tok\">[DATE_3]<\/span>\nAttending: <span class=\"tok\">[PROVIDER_1]<\/span>    Callback: <span class=\"tok\">[PHONE_1]<\/span>\nAddress: <span class=\"tok\">[ADDRESS_1]<\/span>\nMember ID: <span class=\"tok\">[MEMBER_ID_1]<\/span>    Portal: <span class=\"tok\">[EMAIL_1]<\/span>\n\nPRINCIPAL DIAGNOSIS: COPD exacerbation (J44.1)\n\nHOSPITAL COURSE:\n<span class=\"tok\">[NAME_2]<\/span> was admitted through the emergency department with copd exacerbation and treated over a 6-day stay. Discharge labs: creatinine 1.44 mg/dL, hemoglobin 12.8 g/dL, sodium 134 mmol/L, albumin 3.3 g/dL. Vitals at discharge were 115/66 mmHg, HR 102. Care was reviewed with <span class=\"tok\">[PROVIDER_1]<\/span> prior to discharge.\n\nSOCIAL HISTORY AND DISCHARGE PLANNING:\n- No falls reported in the past year.\n- Missed two prior appointments because she could not get a ride.\n- A home health aide visits four days a week and will supervise the new regimen.\n- Pill count on admission was inconsistent with the prescribed schedule.\n- Denies food insecurity.\n\nDISCHARGE MEDICATIONS: 8 medications reconciled at discharge.\nDISPOSITION: Home.\n\nFOLLOW-UP:\nClinic follow-up in 11 days. Patient may call <span class=\"tok\">[PHONE_2]<\/span> with questions. Summary routed to <span class=\"tok\">[PROVIDER_1]<\/span>.\n", "extracted": "<span class=\"tok\">[HOSPITAL_1]<\/span>\nDISCHARGE SUMMARY\n\nPatient: <span class=\"tok\">[NAME_1]<\/span>    MRN: <span class=\"tok\">[MRN_1]<\/span>\nDOB: <span class=\"tok\">[DATE_1]<\/span>    Age/Sex: 54 M\nAdmit: <span class=\"tok\">[DATE_2]<\/span>    Discharge: <span class=\"tok\">[DATE_3]<\/span>\nAttending: <span class=\"tok\">[PROVIDER_1]<\/span>    Callback: <span class=\"tok\">[PHONE_1]<\/span>\nAddress: <span class=\"tok\">[ADDRESS_1]<\/span>\nMember ID: <span class=\"tok\">[MEMBER_ID_1]<\/span>    Portal: <span class=\"tok\">[EMAIL_1]<\/span>\n\nPRINCIPAL DIAGNOSIS: COPD exacerbation (J44.1)\n\nHOSPITAL COURSE:\n<span class=\"tok\">[NAME_2]<\/span> was admitted through the emergency department with copd exacerbation and treated over a 6-day stay. Discharge labs: creatinine 1.44 mg/dL, hemoglobin 12.8 g/dL, sodium 134 mmol/L, albumin 3.3 g/dL. Vitals at discharge were 115/66 mmHg, HR 102. Care was reviewed with <span class=\"tok\">[PROVIDER_1]<\/span> prior to discharge.\n\nSOCIAL HISTORY AND DISCHARGE PLANNING:\n- No falls reported in the past year.\n<span class=\"ev\">- Missed two prior appointments because she could not get a ride.<\/span>\n<span class=\"ev\">- A home health aide visits four days a week and will supervise the new regimen.<\/span>\n<span class=\"miss\">- Pill count on admission was inconsistent with the prescribed schedule.<\/span>\n- Denies food insecurity.\n\nDISCHARGE MEDICATIONS: 8 medications reconciled at discharge.\nDISPOSITION: Home.\n\nFOLLOW-UP:\nClinic follow-up in 11 days. Patient may call <span class=\"tok\">[PHONE_2]<\/span> with questions. Summary routed to <span class=\"tok\">[PROVIDER_1]<\/span>.\n", "chips": "<span class=\"chip\"><i class=\"dot\"><\/i><b>Transportation barrier<\/b><span style=\"color:var(--muted)\">caught<\/span><\/span><span class=\"chip missed\"><i class=\"dot\"><\/i><b>Medication non-adherence<\/b><span style=\"color:var(--muted)\">missed \u00b7 held-out phrasing<\/span><\/span><span class=\"chip\"><i class=\"dot\"><\/i><b>Caregiver support (protective)<\/b><span style=\"color:var(--muted)\">caught<\/span><\/span>", "meta": {"raw": "15 identifiers present \u00b7 never leaves the hospital boundary", "scrubbed": "15 redactions \u00b7 13 unique surrogates", "extracted": "tier 1 \u00b7 negation-aware rules \u00b7 2 of 3 factors recovered"}}, "negation": "<span style=\"color:var(--muted)\">absent <\/span>  Denies tobacco, alcohol, and illicit drug use.\n<span style=\"color:var(--s1)\">present<\/span>  Continues to smoke one pack per day.\n<span style=\"color:var(--muted)\">absent <\/span>  No falls reported in the past year.\n<span style=\"color:var(--s1)\">present<\/span>  Two mechanical falls in the past month.", "deidTable": {"cols": ["corpus", "identifiers", "entity recall", "note leakage", "char precision"], "rows": [["templated cohort", "185,617", {"t": "1.000", "cls": "hi"}, "0.000", "0.998"], ["adversarial held-out \u00b7 pattern-only v1", "6,236", {"t": "0.531", "cls": "dim"}, {"t": "0.995", "cls": "dim"}, "0.994"], ["adversarial held-out \u00b7 current", "6,236", {"t": "1.000", "cls": "hi"}, {"t": "0.000", "cls": "hi"}, "0.997"]]}, "modelTable": {"cols": ["feature set", "model", "AUROC", "95% CI", "AUPRC", "Brier", "recall @10%", "precision @10%"], "rows": [["structured <span style='color:var(--muted)'>\u00b7 warehouse only<\/span>", "logistic", "0.668", "0.644\u20130.690", "0.292", "0.1344", "0.201", "0.343"], ["extracted <span style='color:var(--muted)'>\u00b7 + notes<\/span>", "logistic", {"t": "0.717", "cls": "hi"}, "0.693\u20130.739", "0.374", "0.1274", {"t": "0.263", "cls": "hi"}, "0.448"], ["oracle <span style='color:var(--muted)'>\u00b7 perfect extraction<\/span>", "logistic", "0.766", "0.747\u20130.785", "0.418", "0.1211", "0.279", "0.475"]]}, "extraction": [{"tier": "tier 1", "sub": "rules", "seen": 0.9892, "unseen": 0.1961}, {"tier": "tier 2", "sub": "TF-IDF", "seen": 1.0, "unseen": 0.0074}, {"tier": "tier 3", "sub": "Claude", "seen": null, "unseen": null}], "roc": [{"name": "structured", "color": "var(--s3)", "auroc": 0.6679, "ci": [0.6438, 0.6899], "fpr": [0.0, 0.0003, 0.0017, 0.0033, 0.004, 0.0043, 0.0063, 0.0073, 0.0077, 0.0086, 0.0096, 0.0106, 0.0146, 0.0176, 0.0193, 0.02, 0.0273, 0.0323, 0.0343, 0.0422, 0.0452, 0.0462, 0.0476, 0.0645, 0.0739, 0.0745, 0.0981, 0.0995, 0.1015, 0.1068, 0.1098, 0.1148, 0.1158, 0.1181, 0.1198, 0.1218, 0.1244, 0.1264, 0.1277, 0.1294, 0.1317, 0.1334, 0.1344, 0.1371, 0.1377, 0.1391, 0.1397, 0.1411, 0.1427, 0.146, 0.1464, 0.1494, 0.1524, 0.157, 0.159, 0.1597, 0.161, 0.1637, 0.1657, 0.167, 0.1693, 0.1703, 0.1816, 0.1823, 0.1843, 0.1863, 0.1913, 0.1939, 0.1989, 0.2116, 0.2126, 0.2146, 0.2382, 0.2392, 0.2442, 0.2485, 0.2538, 0.2582, 0.2601, 0.2628, 0.2784, 0.2844, 0.2871, 0.2884, 0.2921, 0.2927, 0.2947, 0.2997, 0.3031, 0.3044, 0.3107, 0.313, 0.317, 0.3207, 0.3237, 0.3257, 0.3287, 0.33, 0.333, 0.3363, 0.338, 0.34, 0.3426, 0.3446, 0.3473, 0.3523, 0.3543, 0.3586, 0.3606, 0.3623, 0.3659, 0.3673, 0.3696, 0.3713, 0.3729, 0.3739, 0.3769, 0.3792, 0.3802, 0.3829, 0.3862, 0.3869, 0.3876, 0.3912, 0.3925, 0.3959, 0.3969, 0.3985, 0.4002, 0.4029, 0.4075, 0.4092, 0.4118, 0.4132, 0.4138, 0.4152, 0.4162, 0.4188, 0.4208, 0.4275, 0.4278, 0.4295, 0.4325, 0.4341, 0.4398, 0.4424, 0.4471, 0.4514, 0.4531, 0.4554, 0.4584, 0.4601, 0.4627, 0.4727, 0.4754, 0.4894, 0.4917, 0.501, 0.5043, 0.5289, 0.5306, 0.5319, 0.5482, 0.5655, 0.5682, 0.5705, 0.5739, 0.5865, 0.5918, 0.6407, 0.6457, 0.6477, 0.6507, 0.654, 0.6949, 0.7043, 0.7136, 0.7162, 0.7182, 0.7196, 0.7232, 0.7285, 0.7302, 0.7349, 0.7375, 0.7415, 0.7442, 0.7482, 0.7508, 0.7545, 0.7588, 0.7618, 0.7668, 0.7681, 0.7725, 0.7738, 0.7758, 0.7784, 0.7804, 0.7811, 0.7821, 0.7834, 0.7874, 0.7911, 0.7931, 0.7957, 0.8027, 0.8041, 0.8057, 0.812, 0.8147, 0.8194, 0.824, 0.831, 0.835, 0.8383, 0.8417, 0.8486, 0.8533, 0.855, 0.857, 0.8606, 0.8726, 0.8806, 0.8859, 0.8889, 0.8912, 0.9025, 0.9381, 0.9587, 0.9657, 0.9681, 0.9727, 0.978, 0.9917, 1.0], "tpr": [0.0, 0.0049, 0.0097, 0.0113, 0.0162, 0.0194, 0.0227, 0.0292, 0.0373, 0.0421, 0.0454, 0.0486, 0.0551, 0.0697, 0.0729, 0.0794, 0.0989, 0.1102, 0.1135, 0.1313, 0.1361, 0.1378, 0.1442, 0.1718, 0.1831, 0.1864, 0.2301, 0.2318, 0.2366, 0.2464, 0.2464, 0.2545, 0.2593, 0.2593, 0.2609, 0.2626, 0.2755, 0.282, 0.2836, 0.2901, 0.2934, 0.295, 0.2998, 0.3015, 0.3047, 0.3047, 0.3096, 0.316, 0.3177, 0.3209, 0.3258, 0.3258, 0.329, 0.3323, 0.3371, 0.3404, 0.342, 0.3468, 0.3517, 0.3533, 0.3582, 0.3614, 0.3793, 0.3825, 0.389, 0.3922, 0.4052, 0.4068, 0.41, 0.4214, 0.4246, 0.4246, 0.4554, 0.4571, 0.4587, 0.4684, 0.4716, 0.4797, 0.4814, 0.483, 0.5154, 0.5235, 0.5284, 0.5332, 0.5332, 0.5348, 0.5397, 0.5413, 0.5462, 0.5478, 0.5543, 0.5543, 0.5592, 0.5592, 0.5624, 0.564, 0.5656, 0.5689, 0.5705, 0.5705, 0.5786, 0.5802, 0.5835, 0.5867, 0.5883, 0.5932, 0.5948, 0.5964, 0.5981, 0.5997, 0.6013, 0.6045, 0.6062, 0.6078, 0.6094, 0.611, 0.611, 0.6126, 0.6143, 0.6159, 0.6175, 0.6191, 0.6224, 0.6256, 0.6272, 0.6288, 0.6337, 0.637, 0.6386, 0.6402, 0.6402, 0.6434, 0.6467, 0.6499, 0.6548, 0.6564, 0.6596, 0.6629, 0.6645, 0.6661, 0.6726, 0.6775, 0.6775, 0.6791, 0.6856, 0.6856, 0.6888, 0.6904, 0.6937, 0.6953, 0.6985, 0.7018, 0.7099, 0.7229, 0.7229, 0.7261, 0.7293, 0.7407, 0.7488, 0.7666, 0.7682, 0.7699, 0.7828, 0.7958, 0.7958, 0.7958, 0.7974, 0.8071, 0.8104, 0.8395, 0.8444, 0.8493, 0.8509, 0.8525, 0.8655, 0.8671, 0.8703, 0.8736, 0.8736, 0.8752, 0.8768, 0.8833, 0.8849, 0.8898, 0.8898, 0.8898, 0.8898, 0.8914, 0.8914, 0.8947, 0.8963, 0.8963, 0.8963, 0.8963, 0.8963, 0.9011, 0.9028, 0.9044, 0.9044, 0.906, 0.9076, 0.9076, 0.9125, 0.9157, 0.9157, 0.919, 0.9238, 0.9238, 0.9254, 0.9287, 0.9319, 0.9319, 0.9352, 0.9449, 0.9465, 0.9481, 0.9514, 0.953, 0.9546, 0.9562, 0.9579, 0.9611, 0.9708, 0.9708, 0.9724, 0.9741, 0.9757, 0.9806, 0.9903, 0.9968, 0.9968, 0.9984, 0.9984, 0.9984, 0.9984, 1.0]}, {"name": "extracted", "color": "var(--s1)", "auroc": 0.7166, "ci": [0.6932, 0.739], "fpr": [0.0, 0.0, 0.0003, 0.001, 0.0017, 0.0043, 0.006, 0.009, 0.0103, 0.0106, 0.0106, 0.0123, 0.0143, 0.015, 0.0163, 0.0173, 0.018, 0.019, 0.0203, 0.0236, 0.025, 0.0269, 0.0343, 0.0356, 0.0393, 0.0399, 0.0416, 0.0426, 0.0436, 0.0442, 0.0499, 0.0512, 0.0536, 0.0576, 0.0625, 0.0635, 0.0652, 0.0679, 0.0805, 0.0822, 0.0838, 0.0905, 0.0912, 0.0921, 0.0928, 0.0935, 0.0945, 0.0955, 0.0965, 0.1058, 0.1068, 0.1108, 0.1134, 0.1138, 0.1174, 0.1208, 0.1238, 0.1248, 0.1281, 0.1311, 0.1321, 0.1334, 0.1397, 0.143, 0.1444, 0.1484, 0.154, 0.155, 0.1577, 0.1693, 0.174, 0.1763, 0.1823, 0.187, 0.189, 0.191, 0.1946, 0.1973, 0.1986, 0.2016, 0.2063, 0.2112, 0.2226, 0.2232, 0.2269, 0.2275, 0.2362, 0.2399, 0.2415, 0.2452, 0.2482, 0.2498, 0.2515, 0.2545, 0.2558, 0.2585, 0.2625, 0.2638, 0.2665, 0.2698, 0.2705, 0.2721, 0.2728, 0.2738, 0.2761, 0.2781, 0.2811, 0.2824, 0.2844, 0.2864, 0.2898, 0.2924, 0.2931, 0.2951, 0.2977, 0.3034, 0.3067, 0.3094, 0.314, 0.3177, 0.3197, 0.3217, 0.3244, 0.3283, 0.3357, 0.3367, 0.339, 0.341, 0.35, 0.3536, 0.3573, 0.3606, 0.3646, 0.3789, 0.3836, 0.3856, 0.3889, 0.4112, 0.4142, 0.4165, 0.4398, 0.4411, 0.4434, 0.4451, 0.4474, 0.4541, 0.4571, 0.4684, 0.4707, 0.4724, 0.481, 0.4867, 0.493, 0.4947, 0.4977, 0.5003, 0.503, 0.5123, 0.5163, 0.522, 0.5246, 0.5279, 0.5293, 0.5383, 0.5406, 0.5496, 0.5516, 0.5532, 0.5592, 0.5625, 0.5655, 0.5682, 0.5722, 0.5758, 0.5788, 0.5872, 0.5938, 0.6041, 0.6068, 0.6075, 0.6088, 0.6131, 0.6174, 0.6224, 0.6251, 0.6287, 0.6297, 0.6381, 0.6411, 0.6437, 0.645, 0.6534, 0.6554, 0.661, 0.663, 0.6657, 0.6813, 0.685, 0.69, 0.6969, 0.7046, 0.7112, 0.7132, 0.7229, 0.7339, 0.7492, 0.7508, 0.7572, 0.7635, 0.7768, 0.7798, 0.8014, 0.8081, 0.8476, 0.851, 0.855, 0.8729, 0.8922, 0.9155, 0.9458, 0.9611, 0.976, 0.9784, 0.9834, 0.9854, 0.9887], "tpr": [0.0, 0.0081, 0.0178, 0.0259, 0.0357, 0.0454, 0.0486, 0.0535, 0.0697, 0.0762, 0.0827, 0.0924, 0.0956, 0.1021, 0.1102, 0.1135, 0.1183, 0.1232, 0.1297, 0.1378, 0.1426, 0.1507, 0.175, 0.1767, 0.1815, 0.1848, 0.1848, 0.1912, 0.1929, 0.1994, 0.2139, 0.2156, 0.2237, 0.235, 0.2464, 0.248, 0.2496, 0.269, 0.2917, 0.2934, 0.295, 0.3047, 0.3079, 0.3128, 0.316, 0.3209, 0.3225, 0.3258, 0.3306, 0.3501, 0.3533, 0.3614, 0.3728, 0.376, 0.3841, 0.3906, 0.3906, 0.3938, 0.3955, 0.4019, 0.4052, 0.4117, 0.4246, 0.4311, 0.4327, 0.4408, 0.4489, 0.4506, 0.4522, 0.4635, 0.47, 0.47, 0.483, 0.4895, 0.4927, 0.4943, 0.4992, 0.5105, 0.5138, 0.517, 0.5186, 0.5251, 0.5316, 0.5365, 0.5397, 0.5429, 0.5559, 0.5592, 0.5608, 0.564, 0.5689, 0.5705, 0.5721, 0.5737, 0.5737, 0.5754, 0.5786, 0.5802, 0.5818, 0.5867, 0.5883, 0.59, 0.5916, 0.5948, 0.5997, 0.5997, 0.5997, 0.6013, 0.6013, 0.6013, 0.6045, 0.6078, 0.6126, 0.6143, 0.6159, 0.6207, 0.6288, 0.6353, 0.637, 0.6386, 0.6418, 0.6451, 0.6467, 0.6515, 0.6596, 0.6613, 0.6645, 0.6645, 0.6726, 0.6726, 0.6726, 0.6775, 0.6775, 0.684, 0.6904, 0.6904, 0.6921, 0.7099, 0.7164, 0.7196, 0.7326, 0.7342, 0.7358, 0.7374, 0.7391, 0.7455, 0.7455, 0.7488, 0.7504, 0.7536, 0.7536, 0.7585, 0.7682, 0.7699, 0.7699, 0.7699, 0.7731, 0.7828, 0.7861, 0.7893, 0.7893, 0.7909, 0.7925, 0.8023, 0.8023, 0.8055, 0.8071, 0.8088, 0.8088, 0.8104, 0.8136, 0.8169, 0.8201, 0.8298, 0.8314, 0.8363, 0.8428, 0.846, 0.846, 0.8476, 0.8493, 0.8509, 0.8558, 0.8558, 0.8558, 0.8558, 0.859, 0.8639, 0.8639, 0.8655, 0.8671, 0.8736, 0.8752, 0.8801, 0.8801, 0.8817, 0.8865, 0.8898, 0.8914, 0.8963, 0.9044, 0.906, 0.906, 0.9109, 0.9141, 0.9222, 0.9222, 0.9271, 0.9319, 0.9384, 0.9384, 0.9417, 0.9498, 0.9643, 0.966, 0.966, 0.9724, 0.9757, 0.9854, 0.9935, 0.9935, 0.9935, 0.9935, 0.9968, 0.9984, 1.0]}, {"name": "oracle", "color": "var(--s2)", "auroc": 0.7661, "ci": [0.7465, 0.7847], "fpr": [0.0, 0.0003, 0.0003, 0.001, 0.001, 0.0013, 0.0017, 0.0023, 0.0027, 0.0027, 0.003, 0.0033, 0.0037, 0.0037, 0.004, 0.0043, 0.0047, 0.0073, 0.008, 0.0093, 0.01, 0.0106, 0.012, 0.0123, 0.0146, 0.0163, 0.017, 0.0176, 0.0183, 0.0186, 0.019, 0.0213, 0.022, 0.0223, 0.023, 0.0233, 0.024, 0.0253, 0.0266, 0.0283, 0.0289, 0.0289, 0.0296, 0.0299, 0.0313, 0.0316, 0.0319, 0.0326, 0.0346, 0.0356, 0.0396, 0.0403, 0.0406, 0.0416, 0.0449, 0.0456, 0.0462, 0.0482, 0.0499, 0.0509, 0.0522, 0.0549, 0.0562, 0.0585, 0.0599, 0.0609, 0.0622, 0.0645, 0.0732, 0.0758, 0.0762, 0.0768, 0.0772, 0.0775, 0.0778, 0.0835, 0.0908, 0.0938, 0.0995, 0.1088, 0.1104, 0.1124, 0.1168, 0.1171, 0.1274, 0.1281, 0.1287, 0.1297, 0.1304, 0.1344, 0.1364, 0.1374, 0.1377, 0.1391, 0.1404, 0.15, 0.1507, 0.1544, 0.1567, 0.164, 0.1663, 0.1737, 0.175, 0.1753, 0.1896, 0.1913, 0.1966, 0.2016, 0.2029, 0.2043, 0.2305, 0.2362, 0.2399, 0.2435, 0.2448, 0.2458, 0.2532, 0.2671, 0.2675, 0.2761, 0.2784, 0.2891, 0.3014, 0.3034, 0.3051, 0.3077, 0.313, 0.318, 0.3184, 0.3273, 0.3283, 0.334, 0.339, 0.3526, 0.354, 0.3566, 0.3609, 0.3713, 0.3743, 0.3743, 0.3932, 0.4065, 0.4132, 0.4145, 0.4158, 0.4225, 0.4298, 0.4315, 0.4331, 0.4335, 0.4345, 0.4378, 0.4428, 0.4468, 0.4548, 0.4827, 0.483, 0.4854, 0.494, 0.4953, 0.5386, 0.5422, 0.5452, 0.5462, 0.5472, 0.5519, 0.5539, 0.5585, 0.5609, 0.5805, 0.5825, 0.5855, 0.5995, 0.6011, 0.6081, 0.6114, 0.6201, 0.6214, 0.6261, 0.6357, 0.6374, 0.6417, 0.642, 0.6494, 0.6504, 0.6524, 0.6613, 0.6637, 0.6677, 0.6806, 0.6823, 0.7016, 0.7029, 0.7116, 0.7126, 0.7162, 0.7179, 0.7202, 0.7219, 0.7242, 0.7339, 0.7365, 0.7395, 0.7442, 0.7458, 0.7505, 0.7572, 0.7598, 0.7638, 0.7648, 0.7678, 0.7705, 0.7748, 0.7758, 0.7771, 0.7784, 0.7828, 0.7861, 0.7878, 0.7898, 0.7911, 0.8027, 0.825, 0.8273, 0.8283, 0.8297, 0.8403, 0.8759, 0.8829, 0.8846, 0.8909, 0.8925, 0.8942, 0.8962, 0.9035, 0.9108, 0.9158, 0.9175, 0.9305, 0.9315, 0.977, 0.9877, 0.991, 0.9927, 1.0], "tpr": [0.0, 0.0032, 0.0146, 0.0194, 0.0276, 0.0308, 0.034, 0.0405, 0.0421, 0.0502, 0.0519, 0.0535, 0.0551, 0.0616, 0.0681, 0.0713, 0.0729, 0.0794, 0.081, 0.0827, 0.0908, 0.0972, 0.1053, 0.107, 0.1102, 0.1118, 0.1135, 0.1183, 0.1248, 0.1264, 0.1329, 0.1361, 0.1378, 0.1394, 0.1426, 0.1459, 0.1475, 0.1491, 0.154, 0.1572, 0.1588, 0.1637, 0.1669, 0.1734, 0.1848, 0.188, 0.1929, 0.1945, 0.201, 0.2026, 0.2188, 0.2204, 0.222, 0.2237, 0.235, 0.2382, 0.2464, 0.248, 0.248, 0.2496, 0.2512, 0.2609, 0.2626, 0.2658, 0.2674, 0.2674, 0.2707, 0.2836, 0.3047, 0.3096, 0.3128, 0.3177, 0.3225, 0.3241, 0.329, 0.3387, 0.3566, 0.3598, 0.3695, 0.3906, 0.3922, 0.3938, 0.4019, 0.4052, 0.4279, 0.4311, 0.4327, 0.436, 0.4376, 0.4554, 0.4587, 0.4619, 0.4635, 0.47, 0.4749, 0.4927, 0.4943, 0.5008, 0.5057, 0.517, 0.5219, 0.5397, 0.5397, 0.5413, 0.5624, 0.5656, 0.5721, 0.577, 0.577, 0.5818, 0.6062, 0.6159, 0.624, 0.6305, 0.6337, 0.6337, 0.6515, 0.6596, 0.6613, 0.6726, 0.6759, 0.6856, 0.7018, 0.7018, 0.705, 0.7066, 0.7083, 0.7099, 0.7131, 0.718, 0.7229, 0.7277, 0.7358, 0.7423, 0.7455, 0.7504, 0.752, 0.7634, 0.7666, 0.7715, 0.7828, 0.7974, 0.8136, 0.8152, 0.8152, 0.8201, 0.8201, 0.8233, 0.8233, 0.8266, 0.8282, 0.8314, 0.8363, 0.8363, 0.8428, 0.8558, 0.8574, 0.8574, 0.859, 0.8606, 0.8784, 0.8801, 0.8801, 0.8801, 0.8801, 0.8817, 0.8817, 0.8833, 0.8833, 0.8882, 0.8882, 0.8882, 0.893, 0.8947, 0.9011, 0.9044, 0.9044, 0.906, 0.906, 0.9076, 0.9076, 0.9109, 0.9125, 0.9173, 0.919, 0.919, 0.9222, 0.9222, 0.9238, 0.9238, 0.9238, 0.9368, 0.9384, 0.9417, 0.9433, 0.9449, 0.9449, 0.9465, 0.9465, 0.9465, 0.9498, 0.9514, 0.9546, 0.9546, 0.9546, 0.9595, 0.9595, 0.9595, 0.9611, 0.9611, 0.9611, 0.9627, 0.9627, 0.9643, 0.9643, 0.966, 0.9676, 0.9692, 0.9692, 0.9692, 0.9708, 0.9757, 0.9789, 0.9789, 0.9806, 0.9806, 0.9838, 0.9854, 0.987, 0.9887, 0.9887, 0.9887, 0.9887, 0.9887, 0.9887, 0.9903, 0.9903, 0.9903, 0.9903, 0.9903, 0.9984, 0.9984, 1.0, 1.0, 1.0]}], "capture": [{"name": "structured", "color": "var(--s3)", "v": 0.201, "prec": 0.3425, "lift": 2.011}, {"name": "extracted", "color": "var(--s1)", "v": 0.2626, "prec": 0.4475, "lift": 2.628}, {"name": "oracle", "color": "var(--s2)", "v": 0.2788, "prec": 0.4751, "lift": 2.79}], "equity": [{"group": "<55", "n": 467, "event": 0.1135, "global": 0.0377, "pergroup": 0.3208}, {"group": "55-64", "n": 801, "event": 0.1223, "global": 0.1327, "pergroup": 0.2857}, {"group": "65-74", "n": 1093, "event": 0.1537, "global": 0.2024, "pergroup": 0.256}, {"group": "75-84", "n": 815, "event": 0.2147, "global": 0.3429, "pergroup": 0.2286}, {"group": "85+", "n": 447, "event": 0.2752, "global": 0.4309, "pergroup": 0.2033}], "calibText": "Calibration slope <b>0.74<\/b> with mean predicted risk 0.149 against an observed rate of 0.170 \u2014 the model is over-dispersed and slightly under-predicts. It is in the report rather than smoothed out of it, because a care team reads this number as a probability.", "caps": {"extraction": "Tier 2 memorises: a perfect score on wording it trained on, near zero on wording it did not. Tier 1 degrades more gracefully because negation and cue structure generalise a little.", "roc": "Note-derived features move AUROC from 0.668 to 0.717; perfect extraction would reach 0.766. The gap between the last two is what better extraction is worth.", "capture": "The metric a care-management director actually asks for: if the team reviews the top 10% of discharges, how many of the readmissions are in that pile.", "equity": "Global thresholds spread sensitivity by 0.39 across age bands; per-group thresholds cut that to 0.12 and cost 1.5 points of overall recall."}}</script>
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById("cs-data").textContent);
+  const NS = "http://www.w3.org/2000/svg";
+  const tip = document.getElementById("tip");
+  const fmt = (v,d=3)=>Number(v).toFixed(d);
+  const pct = v=>(v*100).toFixed(1)+"%";
+
+  function el(tag, attrs, text){
+    const n = document.createElementNS(NS, tag);
+    for(const k in attrs) n.setAttribute(k, attrs[k]);
+    if(text!=null) n.textContent = text;
+    return n;
+  }
+  function hover(node, html){
+    node.addEventListener("pointerenter", e=>{
+      tip.innerHTML = html; tip.style.opacity = 1;
+    });
+    node.addEventListener("pointermove", e=>{
+      tip.style.left = Math.min(e.clientX+14, innerWidth-tip.offsetWidth-10)+"px";
+      tip.style.top = (e.clientY-tip.offsetHeight-12)+"px";
+    });
+    node.addEventListener("pointerleave", ()=>{ tip.style.opacity = 0; });
+  }
+
+  /* ---------- stat strip ---------- */
+  document.getElementById("stats").innerHTML = D.stats.map(s=>`
+    <div class="stat${s.accent?" accent":""}">
+      <div class="k">${s.k}</div>
+      <div class="v">${s.v}${s.unit?`<small> ${s.unit}</small>`:""}</div>
+      <div class="d">${s.d}</div>
+    </div>`).join("");
+  document.getElementById("build").textContent = D.meta.build;
+  document.getElementById("foot-meta").textContent = D.meta.foot;
+
+  /* ---------- note viewer ---------- */
+  const noteEl = document.getElementById("note");
+  const findEl = document.getElementById("findings");
+  const metaEl = document.getElementById("viewer-meta");
+  function setView(v){
+    noteEl.innerHTML = D.note[v];
+    metaEl.textContent = D.note.meta[v];
+    findEl.hidden = v !== "extracted";
+    if(v === "extracted") findEl.innerHTML = D.note.chips;
+    document.querySelectorAll(".seg button").forEach(b=>
+      b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+  }
+  document.querySelectorAll(".seg button").forEach(b=>
+    b.addEventListener("click", ()=>setView(b.dataset.view)));
+  setView("raw");
+  document.getElementById("negation-demo").innerHTML = D.negation;
+
+  /* ---------- tables ---------- */
+  function table(id, cols, rows){
+    const t = document.getElementById(id);
+    const head = el2("thead"); const hr = el2("tr");
+    cols.forEach(c=>{ const th = el2("th"); th.textContent = c; hr.appendChild(th); });
+    head.appendChild(hr); t.appendChild(head);
+    const tb = el2("tbody");
+    rows.forEach(r=>{
+      const tr = el2("tr");
+      r.forEach((c,i)=>{
+        const td = el2("td");
+        if(typeof c === "object"){ td.innerHTML = c.t; if(c.cls) td.className = c.cls; }
+        else td.innerHTML = c;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+  }
+  function el2(tag){ return document.createElement(tag); }
+  table("deid-table", D.deidTable.cols, D.deidTable.rows);
+  table("model-table", D.modelTable.cols, D.modelTable.rows);
+  document.getElementById("calib-text").innerHTML = D.calibText;
+  document.getElementById("cap-extraction").innerHTML = D.caps.extraction;
+  document.getElementById("cap-roc").innerHTML = D.caps.roc;
+  document.getElementById("cap-capture").innerHTML = D.caps.capture;
+  document.getElementById("cap-equity").innerHTML = D.caps.equity;
+
+  /* ---------- grouped bars: extraction ---------- */
+  (function(){
+    const W = 520, H = 300, L = 46, R = 12, T = 14, B = 54;
+    const svg = el("svg", {viewBox:`0 0 ${W} ${H}`, role:"img",
+      "aria-label":"Extraction macro F1 by tier, split by whether the phrasing was seen in training"});
+    const iw = W-L-R, ih = H-T-B;
+    const y = v => T + ih - v*ih;
+    [0,.25,.5,.75,1].forEach(g=>{
+      svg.appendChild(el("line",{x1:L,x2:W-R,y1:y(g),y2:y(g),class:"axis"}));
+      svg.appendChild(el("text",{x:L-8,y:y(g)+3.5,"text-anchor":"end"}, g.toFixed(2)));
+    });
+    const groups = D.extraction;
+    const gw = iw/groups.length, bw = 30, gap = 2;
+    groups.forEach((g,i)=>{
+      const cx = L + gw*i + gw/2;
+      svg.appendChild(el("text",{x:cx,y:H-B+20,"text-anchor":"middle"}, g.tier));
+      svg.appendChild(el("text",{x:cx,y:H-B+34,"text-anchor":"middle"}, g.sub));
+      [["seen","var(--s1)"],["unseen","var(--s2)"]].forEach(([k,c],j)=>{
+        const x = cx - bw - gap/2 + j*(bw+gap);
+        const v = g[k];
+        if(v == null){
+          svg.appendChild(el("rect",{x, y:y(1), width:bw, height:ih, fill:"none",
+            stroke:"var(--rule)", "stroke-dasharray":"3 3"}));
+          if(j===1) svg.appendChild(el("text",{x:cx, y:y(.5), "text-anchor":"middle"}, "not run"));
+          return;
+        }
+        const h = Math.max(v*ih, 2);
+        const r = el("rect",{x, y:y(v), width:bw, height:h, fill:c, rx:4});
+        hover(r, `<b>${g.tier}</b><br>${k==="seen"?"seen phrasing":"held-out phrasing"}<br>macro F1 ${fmt(v)}`);
+        svg.appendChild(r);
+        svg.appendChild(el("text",{x:x+bw/2, y:y(v)-6, "text-anchor":"middle", class:"val"}, fmt(v)));
+      });
+    });
+    svg.appendChild(el("line",{x1:L,x2:W-R,y1:y(0),y2:y(0),class:"axis"}));
+    document.getElementById("chart-extraction").appendChild(svg);
+  })();
+
+  /* ---------- ROC ---------- */
+  (function(){
+    const W = 520, H = 330, L = 44, R = 14, T = 14, B = 42;
+    const svg = el("svg",{viewBox:`0 0 ${W} ${H}`, role:"img",
+      "aria-label":"ROC curves for the structured, extracted and oracle feature sets"});
+    const iw = W-L-R, ih = H-T-B;
+    const x = v => L + v*iw, y = v => T + ih - v*ih;
+    [0,.25,.5,.75,1].forEach(g=>{
+      svg.appendChild(el("line",{x1:L,x2:W-R,y1:y(g),y2:y(g),class:"axis"}));
+      svg.appendChild(el("text",{x:L-8,y:y(g)+3.5,"text-anchor":"end"}, g.toFixed(2)));
+      svg.appendChild(el("text",{x:x(g),y:H-B+18,"text-anchor":"middle"}, g.toFixed(2)));
+    });
+    svg.appendChild(el("line",{x1:x(0),y1:y(0),x2:x(1),y2:y(1),
+      stroke:"var(--grid)","stroke-dasharray":"3 4"}));
+    svg.appendChild(el("text",{x:L+iw/2,y:H-6,"text-anchor":"middle"},"false positive rate"));
+    D.roc.forEach(s=>{
+      const d = s.fpr.map((f,i)=>`${i?"L":"M"}${x(f).toFixed(1)},${y(s.tpr[i]).toFixed(1)}`).join("");
+      const p = el("path",{d, fill:"none", stroke:s.color, "stroke-width":2.2,
+        "stroke-linejoin":"round"});
+      hover(p, `<b>${s.name}</b><br>AUROC ${fmt(s.auroc)}<br>95% CI ${fmt(s.ci[0])}–${fmt(s.ci[1])}`);
+      svg.appendChild(p);
+    });
+    const lg = document.getElementById("legend-roc");
+    lg.innerHTML = D.roc.map(s=>
+      `<span><i style="background:${s.color}"></i>${s.name} · ${fmt(s.auroc)}</span>`).join("");
+    document.getElementById("chart-roc").appendChild(svg);
+  })();
+
+  /* ---------- capture bars ---------- */
+  (function(){
+    const W = 520, H = 330, L = 120, R = 60, T = 22, B = 34;
+    const svg = el("svg",{viewBox:`0 0 ${W} ${H}`, role:"img",
+      "aria-label":"Share of readmissions caught when the top 10 percent of discharges are reviewed"});
+    const iw = W-L-R;
+    const max = 0.35;
+    const rows = D.capture;
+    const rh = (H-T-B)/rows.length;
+    rows.forEach((r,i)=>{
+      const cy = T + rh*i + rh/2;
+      svg.appendChild(el("text",{x:L-12,y:cy+4,"text-anchor":"end"}, r.name));
+      const w = Math.max(r.v/max*iw, 2);
+      const bar = el("rect",{x:L, y:cy-13, width:w, height:26, fill:r.color, rx:4});
+      hover(bar, `<b>${r.name}</b><br>${pct(r.v)} of readmissions caught<br>precision ${fmt(r.prec,3)} · ${fmt(r.lift,2)}× lift`);
+      svg.appendChild(bar);
+      svg.appendChild(el("text",{x:L+w+10,y:cy+4,class:"val"}, pct(r.v)));
+    });
+    svg.appendChild(el("line",{x1:L,x2:L,y1:T,y2:H-B,class:"axis"}));
+    svg.appendChild(el("text",{x:L,y:H-12},"share of true 30-day readmissions in the reviewed 10%"));
+    document.getElementById("chart-capture").appendChild(svg);
+  })();
+
+  /* ---------- equity dumbbell ---------- */
+  (function(){
+    const W = 900, H = 310, L = 92, R = 70, T = 26, B = 56;
+    const svg = el("svg",{viewBox:`0 0 ${W} ${H}`, role:"img",
+      "aria-label":"Sensitivity by age band under a global threshold versus per-group thresholds"});
+    const iw = W-L-R;
+    const max = 0.5;
+    const x = v => L + v/max*iw;
+    const rows = D.equity;
+    const rh = (H-T-B)/rows.length;
+    [0,.1,.2,.3,.4,.5].forEach(g=>{
+      svg.appendChild(el("line",{x1:x(g),x2:x(g),y1:T-8,y2:H-B,class:"axis"}));
+      svg.appendChild(el("text",{x:x(g),y:H-B+18,"text-anchor":"middle"}, (g*100)+"%"));
+    });
+    rows.forEach((r,i)=>{
+      const cy = T + rh*i + rh/2;
+      svg.appendChild(el("text",{x:L-14,y:cy+4,"text-anchor":"end"}, r.group));
+      svg.appendChild(el("line",{x1:x(r.global),x2:x(r.pergroup),y1:cy,y2:cy,
+        stroke:"var(--rule)","stroke-width":3,"stroke-linecap":"round"}));
+      [["global","var(--s2)"],["pergroup","var(--s1)"]].forEach(([k,c])=>{
+        const c1 = el("circle",{cx:x(r[k]),cy,r:6,fill:c,stroke:"var(--surface)","stroke-width":2});
+        hover(c1, `<b>${r.group}</b> · n=${r.n}<br>${k==="global"?"global threshold":"per-group threshold"}<br>sensitivity ${pct(r[k])}<br>event rate ${pct(r.event)}`);
+        svg.appendChild(c1);
+      });
+      const dx = Math.abs(r.pergroup-r.global);
+      svg.appendChild(el("text",{x:W-R+10,y:cy+4,class:"val"}, (r.pergroup>r.global?"+":"−")+pct(dx)));
+    });
+    svg.appendChild(el("text",{x:L,y:H-8},"share of that band's readmissions surfaced for outreach"));
+    document.getElementById("chart-equity").appendChild(svg);
+  })();
+})();
+</script>

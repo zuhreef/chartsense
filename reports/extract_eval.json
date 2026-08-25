@@ -1,0 +1,530 @@
+{
+  "rules": {
+    "provider": "rules",
+    "overall": {
+      "n_notes": 3623,
+      "macro_f1": 0.8371,
+      "micro": {
+        "precision": 0.9564,
+        "recall": 0.7462,
+        "f1": 0.8383,
+        "tp": 5836,
+        "fp": 266,
+        "fn": 1985
+      },
+      "exact_note_match": 0.6743,
+      "per_factor": {
+        "lives_alone": {
+          "precision": 1.0,
+          "recall": 0.6849,
+          "f1": 0.813,
+          "tp": 826,
+          "fp": 0,
+          "fn": 380
+        },
+        "transportation_barrier": {
+          "precision": 1.0,
+          "recall": 0.8047,
+          "f1": 0.8918,
+          "tp": 713,
+          "fp": 0,
+          "fn": 173
+        },
+        "medication_nonadherence": {
+          "precision": 1.0,
+          "recall": 0.7121,
+          "f1": 0.8318,
+          "tp": 732,
+          "fp": 0,
+          "fn": 296
+        },
+        "food_insecurity": {
+          "precision": 1.0,
+          "recall": 0.6832,
+          "f1": 0.8118,
+          "tp": 578,
+          "fp": 0,
+          "fn": 268
+        },
+        "substance_use": {
+          "precision": 1.0,
+          "recall": 0.8481,
+          "f1": 0.9178,
+          "tp": 726,
+          "fp": 0,
+          "fn": 130
+        },
+        "recent_falls": {
+          "precision": 1.0,
+          "recall": 0.6799,
+          "f1": 0.8095,
+          "tp": 461,
+          "fp": 0,
+          "fn": 217
+        },
+        "low_health_literacy": {
+          "precision": 1.0,
+          "recall": 0.6804,
+          "f1": 0.8098,
+          "tp": 511,
+          "fp": 0,
+          "fn": 240
+        },
+        "caregiver_support": {
+          "precision": 0.7946,
+          "recall": 0.8589,
+          "f1": 0.8255,
+          "tp": 1029,
+          "fp": 266,
+          "fn": 169
+        },
+        "palliative_referral": {
+          "precision": 1.0,
+          "recall": 0.6989,
+          "f1": 0.8228,
+          "tp": 260,
+          "fp": 0,
+          "fn": 112
+        }
+      }
+    },
+    "seen_phrasing": {
+      "n_notes": 2516,
+      "macro_f1": 0.9892,
+      "micro": {
+        "precision": 0.9682,
+        "recall": 1.0,
+        "f1": 0.9838,
+        "tp": 5419,
+        "fp": 178,
+        "fn": 0
+      },
+      "exact_note_match": 0.9293,
+      "per_factor": {
+        "lives_alone": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 826,
+          "fp": 0,
+          "fn": 0
+        },
+        "transportation_barrier": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 635,
+          "fp": 0,
+          "fn": 0
+        },
+        "medication_nonadherence": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 732,
+          "fp": 0,
+          "fn": 0
+        },
+        "food_insecurity": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 578,
+          "fp": 0,
+          "fn": 0
+        },
+        "substance_use": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 586,
+          "fp": 0,
+          "fn": 0
+        },
+        "recent_falls": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 461,
+          "fp": 0,
+          "fn": 0
+        },
+        "low_health_literacy": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 511,
+          "fp": 0,
+          "fn": 0
+        },
+        "caregiver_support": {
+          "precision": 0.8234,
+          "recall": 1.0,
+          "f1": 0.9032,
+          "tp": 830,
+          "fp": 178,
+          "fn": 0
+        },
+        "palliative_referral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 260,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    "unseen_phrasing": {
+      "n_notes": 1107,
+      "macro_f1": 0.1961,
+      "micro": {
+        "precision": 0.8257,
+        "recall": 0.1736,
+        "f1": 0.2869,
+        "tp": 417,
+        "fp": 88,
+        "fn": 1985
+      },
+      "exact_note_match": 0.0949,
+      "per_factor": {
+        "lives_alone": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 380
+        },
+        "transportation_barrier": {
+          "precision": 1.0,
+          "recall": 0.3108,
+          "f1": 0.4742,
+          "tp": 78,
+          "fp": 0,
+          "fn": 173
+        },
+        "medication_nonadherence": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 296
+        },
+        "food_insecurity": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 268
+        },
+        "substance_use": {
+          "precision": 1.0,
+          "recall": 0.5185,
+          "f1": 0.6829,
+          "tp": 140,
+          "fp": 0,
+          "fn": 130
+        },
+        "recent_falls": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 217
+        },
+        "low_health_literacy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 240
+        },
+        "caregiver_support": {
+          "precision": 0.6934,
+          "recall": 0.5408,
+          "f1": 0.6076,
+          "tp": 199,
+          "fp": 88,
+          "fn": 169
+        },
+        "palliative_referral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 112
+        }
+      }
+    }
+  },
+  "learned": {
+    "provider": "learned",
+    "overall": {
+      "n_notes": 3623,
+      "macro_f1": 0.8184,
+      "micro": {
+        "precision": 0.998,
+        "recall": 0.694,
+        "f1": 0.8187,
+        "tp": 5428,
+        "fp": 11,
+        "fn": 2393
+      },
+      "exact_note_match": 0.7146,
+      "per_factor": {
+        "lives_alone": {
+          "precision": 1.0,
+          "recall": 0.6849,
+          "f1": 0.813,
+          "tp": 826,
+          "fp": 0,
+          "fn": 380
+        },
+        "transportation_barrier": {
+          "precision": 0.9832,
+          "recall": 0.7269,
+          "f1": 0.8358,
+          "tp": 644,
+          "fp": 11,
+          "fn": 242
+        },
+        "medication_nonadherence": {
+          "precision": 1.0,
+          "recall": 0.7121,
+          "f1": 0.8318,
+          "tp": 732,
+          "fp": 0,
+          "fn": 296
+        },
+        "food_insecurity": {
+          "precision": 1.0,
+          "recall": 0.6832,
+          "f1": 0.8118,
+          "tp": 578,
+          "fp": 0,
+          "fn": 268
+        },
+        "substance_use": {
+          "precision": 1.0,
+          "recall": 0.6846,
+          "f1": 0.8128,
+          "tp": 586,
+          "fp": 0,
+          "fn": 270
+        },
+        "recent_falls": {
+          "precision": 1.0,
+          "recall": 0.6799,
+          "f1": 0.8095,
+          "tp": 461,
+          "fp": 0,
+          "fn": 217
+        },
+        "low_health_literacy": {
+          "precision": 1.0,
+          "recall": 0.6804,
+          "f1": 0.8098,
+          "tp": 511,
+          "fp": 0,
+          "fn": 240
+        },
+        "caregiver_support": {
+          "precision": 1.0,
+          "recall": 0.6928,
+          "f1": 0.8185,
+          "tp": 830,
+          "fp": 0,
+          "fn": 368
+        },
+        "palliative_referral": {
+          "precision": 1.0,
+          "recall": 0.6989,
+          "f1": 0.8228,
+          "tp": 260,
+          "fp": 0,
+          "fn": 112
+        }
+      }
+    },
+    "seen_phrasing": {
+      "n_notes": 2516,
+      "macro_f1": 1.0,
+      "micro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 5419,
+        "fp": 0,
+        "fn": 0
+      },
+      "exact_note_match": 1.0,
+      "per_factor": {
+        "lives_alone": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 826,
+          "fp": 0,
+          "fn": 0
+        },
+        "transportation_barrier": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 635,
+          "fp": 0,
+          "fn": 0
+        },
+        "medication_nonadherence": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 732,
+          "fp": 0,
+          "fn": 0
+        },
+        "food_insecurity": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 578,
+          "fp": 0,
+          "fn": 0
+        },
+        "substance_use": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 586,
+          "fp": 0,
+          "fn": 0
+        },
+        "recent_falls": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 461,
+          "fp": 0,
+          "fn": 0
+        },
+        "low_health_literacy": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 511,
+          "fp": 0,
+          "fn": 0
+        },
+        "caregiver_support": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 830,
+          "fp": 0,
+          "fn": 0
+        },
+        "palliative_referral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 260,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    "unseen_phrasing": {
+      "n_notes": 1107,
+      "macro_f1": 0.0074,
+      "micro": {
+        "precision": 0.45,
+        "recall": 0.0037,
+        "f1": 0.0074,
+        "tp": 9,
+        "fp": 11,
+        "fn": 2393
+      },
+      "exact_note_match": 0.0659,
+      "per_factor": {
+        "lives_alone": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 380
+        },
+        "transportation_barrier": {
+          "precision": 0.45,
+          "recall": 0.0359,
+          "f1": 0.0664,
+          "tp": 9,
+          "fp": 11,
+          "fn": 242
+        },
+        "medication_nonadherence": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 296
+        },
+        "food_insecurity": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 268
+        },
+        "substance_use": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 270
+        },
+        "recent_falls": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 217
+        },
+        "low_health_literacy": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 240
+        },
+        "caregiver_support": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 368
+        },
+        "palliative_referral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 112
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,579 @@
+<title>ChartSense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F1F3F0; --surface:#FBFCFA; --sunk:#E9ECE6;
+  --ink:#141B18; --ink-2:#3C4842; --muted:#63706A; --rule:#D9DED7;
+  --redact:#141B18; --redact-ink:#F1F3F0;
+  --mark:#F3E2A6; --mark-ink:#4A3B08;
+  --s1:#00805C; --s2:#C07A05; --s3:#5A5FA8;
+  --grid:#E2E6E0;
+  --shadow:0 1px 2px rgba(20,27,24,.06), 0 8px 24px -18px rgba(20,27,24,.35);
+  --measure:66ch; --wide:1120px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1211; --surface:#161B19; --sunk:#1C2320;
+    --ink:#E8EDE9; --ink-2:#C2CCC7; --muted:#94A09A; --rule:#28312D;
+    --redact:#E8EDE9; --redact-ink:#0E1211;
+    --mark:#4B3F16; --mark-ink:#F3E2A6;
+    --s1:#2FA783; --s2:#BC8718; --s3:#7F84CC;
+    --grid:#232B27;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1211; --surface:#161B19; --sunk:#1C2320;
+  --ink:#E8EDE9; --ink-2:#C2CCC7; --muted:#94A09A; --rule:#28312D;
+  --redact:#E8EDE9; --redact-ink:#0E1211;
+  --mark:#4B3F16; --mark-ink:#F3E2A6;
+  --s1:#2FA783; --s2:#BC8718; --s3:#7F84CC;
+  --grid:#232B27;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -18px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16.5px; line-height:1.62; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--wide); margin:0 auto; padding:0 24px}
+.col{max-width:var(--measure)}
+h1,h2,h3{font-family:Newsreader,Georgia,"Times New Roman",serif; text-wrap:balance; margin:0}
+p{margin:0}
+a{color:var(--ink); text-underline-offset:3px; text-decoration-color:var(--s1)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--s1); outline-offset:3px; border-radius:2px}
+
+/* ---------- masthead ---------- */
+.masthead{border-bottom:1px solid var(--rule); background:var(--surface)}
+.masthead .wrap{display:flex; flex-wrap:wrap; gap:20px 32px; align-items:flex-end;
+  justify-content:space-between; padding-top:38px; padding-bottom:26px}
+.brand{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap}
+.brand h1{font-size:40px; font-weight:600; letter-spacing:-.015em}
+.brand .kicker{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--muted)}
+.byline{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted);
+  display:flex; gap:18px; flex-wrap:wrap; align-items:center}
+.byline a{color:var(--muted)}
+.deck{padding:34px 0 6px}
+.deck p{font-family:Newsreader,Georgia,serif; font-size:23px; line-height:1.5; color:var(--ink-2)}
+.deck p+p{margin-top:16px; font-size:19px}
+.deck em{font-style:italic}
+
+/* ---------- stat strip ---------- */
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:1px; background:var(--rule); border:1px solid var(--rule);
+  margin:40px 0 8px; box-shadow:var(--shadow)}
+.stat{background:var(--surface); padding:20px 20px 18px}
+.stat .k{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted)}
+.stat .v{font-family:Newsreader,Georgia,serif; font-size:38px; line-height:1.05;
+  margin-top:10px; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+.stat .v small{font-size:19px; color:var(--muted); font-family:"IBM Plex Sans",sans-serif}
+.stat .d{font-size:13.5px; color:var(--muted); margin-top:8px; line-height:1.45}
+.stat.accent .v{color:var(--s1)}
+
+/* ---------- sections ---------- */
+section{padding:56px 0}
+section+section{border-top:1px solid var(--rule)}
+.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:12px}
+.eyebrow .num{color:var(--s1); font-weight:500}
+.eyebrow::after{content:""; flex:1; height:1px; background:var(--rule)}
+h2{font-size:30px; font-weight:500; letter-spacing:-.01em; margin:18px 0 14px}
+h3{font-size:19px; font-weight:600; margin:30px 0 8px}
+section .col p+p{margin-top:14px}
+section .col p{color:var(--ink-2)}
+.note-inline{font-size:14px; color:var(--muted); margin-top:14px; padding-left:14px;
+  border-left:2px solid var(--rule)}
+
+/* ---------- note viewer ---------- */
+.viewer{margin-top:26px; border:1px solid var(--rule); background:var(--surface);
+  box-shadow:var(--shadow)}
+.viewer-bar{display:flex; flex-wrap:wrap; gap:12px; align-items:center;
+  justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--rule);
+  background:var(--sunk)}
+.seg{display:flex; border:1px solid var(--rule); background:var(--surface)}
+.seg button{appearance:none; border:0; background:transparent; cursor:pointer;
+  font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted); padding:8px 14px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+.viewer-meta{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--muted)}
+.note{margin:0; padding:22px 20px; font-family:"IBM Plex Mono",monospace;
+  font-size:12.6px; line-height:1.75; white-space:pre-wrap; overflow-x:auto; color:var(--ink-2)}
+.phi{background:color-mix(in srgb, var(--s2) 18%, transparent);
+  box-shadow:inset 0 -1.5px 0 var(--s2); color:var(--ink); padding:0 2px}
+.tok{color:var(--s3); background:color-mix(in srgb, var(--s3) 12%, transparent); padding:0 3px}
+.ev{background:var(--mark); color:var(--mark-ink); padding:1px 3px; border-radius:2px}
+.miss{text-decoration:underline wavy var(--s2); text-underline-offset:4px}
+.findings{display:flex; flex-wrap:wrap; gap:8px; padding:0 20px 20px}
+.chip{display:inline-flex; align-items:center; gap:8px; font-family:"IBM Plex Mono",monospace;
+  font-size:11.5px; padding:6px 10px; border:1px solid var(--rule); background:var(--sunk);
+  color:var(--ink-2)}
+.chip b{font-weight:500}
+.chip .dot{width:7px; height:7px; border-radius:50%; background:var(--s1)}
+.chip.missed .dot{background:var(--s2)}
+.chip.missed{border-color:var(--s2)}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto; margin-top:22px; border:1px solid var(--rule); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px}
+caption{text-align:left; font-family:"IBM Plex Mono",monospace; font-size:11px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  padding:14px 16px 0}
+th,td{padding:11px 16px; text-align:right; border-top:1px solid var(--rule);
+  font-variant-numeric:tabular-nums; white-space:nowrap}
+th:first-child,td:first-child{text-align:left; white-space:normal}
+thead th{border-top:0; font-family:"IBM Plex Mono",monospace; font-size:10.5px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:400}
+tbody tr:hover{background:var(--sunk)}
+td.hi{color:var(--s1); font-weight:500}
+td.dim{color:var(--muted)}
+
+/* ---------- charts ---------- */
+.figs{display:grid; gap:28px; align-items:start; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); margin-top:26px}
+figure{margin:0; border:1px solid var(--rule); background:var(--surface); padding:18px 18px 12px;
+  box-shadow:var(--shadow)}
+figcaption{font-size:13px; color:var(--muted); margin-top:10px; line-height:1.45}
+.figtitle{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted)}
+.legend{display:flex; gap:16px; flex-wrap:wrap; margin-top:12px; font-size:12.5px; color:var(--ink-2)}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.legend i{width:11px; height:11px; border-radius:2px; display:inline-block}
+svg{display:block; width:100%; height:auto; overflow:visible}
+svg text{font-family:"IBM Plex Mono",monospace; font-size:10px; fill:var(--muted)}
+svg .axis{stroke:var(--grid); stroke-width:1}
+svg .val{fill:var(--ink); font-size:10.5px}
+.tip{position:fixed; z-index:20; pointer-events:none; opacity:0; transition:opacity .12s;
+  background:var(--ink); color:var(--paper); font-family:"IBM Plex Mono",monospace;
+  font-size:11.5px; line-height:1.5; padding:7px 10px; border-radius:3px; max-width:260px}
+.tip b{font-weight:500}
+
+/* ---------- callout ---------- */
+.callout{margin-top:26px; border-left:3px solid var(--s2); background:var(--surface);
+  padding:18px 20px}
+.callout .lbl{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--s2)}
+.callout p{margin-top:8px; color:var(--ink-2); font-size:15px}
+
+/* ---------- limitations ---------- */
+.limits{display:grid; gap:1px; background:var(--rule); border:1px solid var(--rule);
+  margin-top:24px; grid-template-columns:repeat(auto-fit,minmax(228px,1fr))}
+.limit{background:var(--surface); padding:18px 20px}
+.limit h4{margin:0 0 6px; font-family:"IBM Plex Sans",sans-serif; font-size:14px; font-weight:600}
+.limit p{font-size:13.5px; color:var(--muted); line-height:1.55}
+
+pre.cmd{margin:22px 0 0; background:var(--ink); color:var(--paper); padding:16px 18px;
+  font-family:"IBM Plex Mono",monospace; font-size:12.5px; overflow-x:auto; line-height:1.7}
+pre.cmd .c{color:color-mix(in srgb, var(--paper) 55%, transparent)}
+
+footer{border-top:1px solid var(--rule); background:var(--surface); padding:34px 0 46px;
+  font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted)}
+footer .wrap{display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between}
+
+@media (max-width:640px){
+  .brand h1{font-size:32px}
+  .deck p{font-size:19.5px}
+  .stat .v{font-size:31px}
+  h2{font-size:25px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+</style>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">
+      <h1>ChartSense</h1>
+      <span class="kicker">clinical note intelligence</span>
+    </div>
+    <div class="byline">
+      <span>Zarif Nomanee</span>
+      <a href="https://github.com/zuhreef">github.com/zuhreef</a>
+      <span id="build">synthetic cohort · seeded run</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="deck col">
+    <p>A data warehouse knows what was <em>coded</em>. It has no idea that the patient
+    being discharged today has nobody at home, no ride to the follow-up appointment,
+    and has been splitting pills to make the month.</p>
+    <p>ChartSense pulls those factors out of discharge notes without letting a single
+    identifier past the trust boundary, then measures what they are worth to a
+    30-day readmission model — against a structured-only baseline and against a
+    perfect-extraction ceiling.</p>
+  </div>
+
+  <div class="stats" id="stats"></div>
+  <p class="note-inline col">Every number on this page is written by <code>make all</code> into
+  <code>reports/*.json</code> and read straight from that run. The cohort is synthetic and
+  generated by this repo — no real patient data is involved anywhere.</p>
+
+  <section id="pipeline">
+    <div class="eyebrow"><span class="num">01</span><span>one note, three stages</span></div>
+    <div class="col">
+      <h2>What the pipeline does to a note</h2>
+      <p>This is a real note from the held-out split. Switch between what the chart says,
+      what the model is allowed to see, and what the extractor got back.</p>
+    </div>
+    <div class="viewer">
+      <div class="viewer-bar">
+        <div class="seg" role="group" aria-label="Note view">
+          <button type="button" data-view="raw" aria-pressed="true">As written</button>
+          <button type="button" data-view="scrubbed" aria-pressed="false">De-identified</button>
+          <button type="button" data-view="extracted" aria-pressed="false">Extracted</button>
+        </div>
+        <div class="viewer-meta" id="viewer-meta"></div>
+      </div>
+      <pre class="note" id="note"></pre>
+      <div class="findings" id="findings" hidden></div>
+    </div>
+    <div class="callout col">
+      <div class="lbl">the miss is the point</div>
+      <p>The rule tier reads <code>Pill count on admission was inconsistent with the
+      prescribed schedule</code> as nothing at all. It is a paraphrase held out of training
+      on purpose, and it is the single reason this project has a third extraction tier.</p>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="eyebrow"><span class="num">02</span><span>the privacy gate</span></div>
+    <div class="col">
+      <h2>Scoring a de-identifier on your own templates proves nothing</h2>
+      <p>The scrubber covers the Safe Harbor identifiers these notes contain — names,
+      MRNs, member IDs, SSNs, dates, phones, emails, URLs, addresses, facility names,
+      and ages over 89, which Safe Harbor treats as identifiers in their own right.
+      It reads the labelled header fields first, then propagates those literals through
+      the narrative, which is what catches <code>Marcus was admitted overnight</code>.</p>
+      <p>Then it gets tested against a second corpus written to break it: different
+      field labels, five date formats, five phone formats, <code>Last, First</code> ordering,
+      signature blocks, nicknames, and identifiers that appear only in prose.</p>
+    </div>
+    <div class="tablewrap">
+      <table id="deid-table"><caption>de-identification · relaxed entity recall</caption></table>
+    </div>
+    <p class="note-inline col">The first version passed the templated corpus perfectly and
+    leaked an identifier in 99.5% of adversarial notes. That gap — not the final row — is
+    why the adversarial corpus exists, and it is kept in the repo as
+    <code>deid_eval_v1_rules_only.json</code>.</p>
+  </section>
+
+  <section id="extraction">
+    <div class="eyebrow"><span class="num">03</span><span>extraction</span></div>
+    <div class="col">
+      <h2>Where a bag of n-grams quietly falls apart</h2>
+      <p>Nine discharge-planning factors per note, each with a verbatim evidence span,
+      returned through one validated schema no matter which tier produced it. Thirty
+      percent of test notes are written with paraphrases held out of training entirely.</p>
+    </div>
+    <div class="figs">
+      <figure>
+        <div class="figtitle">macro F1 by phrasing familiarity</div>
+        <div id="chart-extraction"></div>
+        <div class="legend">
+          <span><i style="background:var(--s1)"></i>phrasing seen in training</span>
+          <span><i style="background:var(--s2)"></i>held-out phrasing</span>
+        </div>
+        <figcaption id="cap-extraction"></figcaption>
+      </figure>
+      <figure>
+        <div class="figtitle">negation, the trust-breaker</div>
+        <pre class="note" style="padding:14px 0 4px" id="negation-demo"></pre>
+        <figcaption>A keyword matcher marks the first line as active substance use.
+        Cues are matched per sentence and suppressed when a negation trigger governs them;
+        five of these are pinned in the test suite.</figcaption>
+      </figure>
+    </div>
+    <p class="note-inline col">Tier 3 sends the factor list to Claude as a <em>tool input
+    schema</em>, so the model returns a typed object rather than prose to be parsed; a
+    malformed response is retried once and then degraded to tier 1 instead of dropped.
+    Its column stays empty here on purpose — it fills in when someone with an API key runs
+    <code>make llm-eval</code>, and inventing the number would defeat the ablation.</p>
+  </section>
+
+  <section id="model">
+    <div class="eyebrow"><span class="num">04</span><span>what the notes are worth</span></div>
+    <div class="col">
+      <h2>Priced against a baseline and a ceiling</h2>
+      <p>Gradient boosting and penalised logistic regression are both cross-validated on
+      the training split; the winner is isotonically calibrated, because the output is read
+      as a risk, not a rank. The same protocol runs over all three feature sets.</p>
+    </div>
+    <div class="figs">
+      <figure>
+        <div class="figtitle">ROC · held-out split</div>
+        <div id="chart-roc"></div>
+        <div class="legend" id="legend-roc"></div>
+        <figcaption id="cap-roc"></figcaption>
+      </figure>
+      <figure>
+        <div class="figtitle">readmissions caught at 10% review capacity</div>
+        <div id="chart-capture"></div>
+        <figcaption id="cap-capture"></figcaption>
+      </figure>
+    </div>
+    <div class="tablewrap">
+      <table id="model-table"><caption>30-day readmission · held-out encounters</caption></table>
+    </div>
+    <div class="callout col">
+      <div class="lbl">calibration, unsmoothed</div>
+      <p id="calib-text"></p>
+    </div>
+  </section>
+
+  <section id="equity">
+    <div class="eyebrow"><span class="num">05</span><span>threshold policy</span></div>
+    <div class="col">
+      <h2>A single cut-point is a decision nobody makes on purpose</h2>
+      <p>Older patients score higher, so at a fixed review capacity they absorb the
+      outreach and younger patients get almost none of it. Allocating the same total
+      capacity proportionally within each age band closes most of the gap. The cost is
+      real and small, and it belongs in front of the person who owns the staffing.</p>
+    </div>
+    <figure style="margin-top:26px">
+      <div class="figtitle">sensitivity by age band at 10% capacity</div>
+      <div id="chart-equity"></div>
+      <div class="legend">
+        <span><i style="background:var(--s2)"></i>global threshold</span>
+        <span><i style="background:var(--s1)"></i>per-group thresholds</span>
+      </div>
+      <figcaption id="cap-equity"></figcaption>
+    </figure>
+  </section>
+
+  <section id="limits">
+    <div class="eyebrow"><span class="num">06</span><span>what this is not</span></div>
+    <div class="col"><h2>Honest limitations</h2></div>
+    <div class="limits">
+      <div class="limit"><h4>The data is synthetic</h4><p>The generator injects the note
+      signal, so the AUROC gain measures that the pipeline recovers signal that was put
+      there — not that social determinants are worth that much in your hospital.</p></div>
+      <div class="limit"><h4>The de-identifier is graded on its own homework</h4>
+      <p>A real deployment is scored against annotated clinical text and would not score
+      1.000. Ship it behind a sampled human audit queue.</p></div>
+      <div class="limit"><h4>No temporal validation</h4><p>A random split flatters every
+      readmission model. A real one is validated forward in time and re-checked for drift.</p></div>
+      <div class="limit"><h4>Not a clinical decision tool</h4><p>It ranks discharges for
+      human outreach and is evaluated as a triage aid, never as a diagnosis.</p></div>
+    </div>
+    <pre class="cmd"><span class="c"># reproduces every number on this page, no API key required</span>
+git clone https://github.com/zuhreef/chartsense &amp;&amp; cd chartsense
+pip install -e ".[dev]"
+make all
+make test    <span class="c"># 32 tests</span></pre>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ChartSense · synthetic data only · MIT</span>
+    <span id="foot-meta"></span>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="status"></div>
+<!--DATA-->
+<script>
+(function(){
+  const D = JSON.parse(document.getElementById("cs-data").textContent);
+  const NS = "http://www.w3.org/2000/svg";
+  const tip = document.getElementById("tip");
+  const fmt = (v,d=3)=>Number(v).toFixed(d);
+  const pct = v=>(v*100).toFixed(1)+"%";
+
+  function el(tag, attrs, text){
+    const n = document.createElementNS(NS, tag);
+    for(const k in attrs) n.setAttribute(k, attrs[k]);
+    if(text!=null) n.textContent = text;
+    return n;
+  }
+  function hover(node, html){
+    node.addEventListener("pointerenter", e=>{
+      tip.innerHTML = html; tip.style.opacity = 1;
+    });
+    node.addEventListener("pointermove", e=>{
+      tip.style.left = Math.min(e.clientX+14, innerWidth-tip.offsetWidth-10)+"px";
+      tip.style.top = (e.clientY-tip.offsetHeight-12)+"px";
+    });
+    node.addEventListener("pointerleave", ()=>{ tip.style.opacity = 0; });
+  }
+
+  /* ---------- stat strip ---------- */
+  document.getElementById("stats").innerHTML = D.stats.map(s=>`
+    <div class="stat${s.accent?" accent":""}">
+      <div class="k">${s.k}</div>
+      <div class="v">${s.v}${s.unit?`<small> ${s.unit}</small>`:""}</div>
+      <div class="d">${s.d}</div>
+    </div>`).join("");
+  document.getElementById("build").textContent = D.meta.build;
+  document.getElementById("foot-meta").textContent = D.meta.foot;
+
+  /* ---------- note viewer ---------- */
+  const noteEl = document.getElementById("note");
+  const findEl = document.getElementById("findings");
+  const metaEl = document.getElementById("viewer-meta");
+  function setView(v){
+    noteEl.innerHTML = D.note[v];
+    metaEl.textContent = D.note.meta[v];
+    findEl.hidden = v !== "extracted";
+    if(v === "extracted") findEl.innerHTML = D.note.chips;
+    document.querySelectorAll(".seg button").forEach(b=>
+      b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+  }
+  document.querySelectorAll(".seg button").forEach(b=>
+    b.addEventListener("click", ()=>setView(b.dataset.view)));
+  setView("raw");
+  document.getElementById("negation-demo").innerHTML = D.negation;
+
+  /* ---------- tables ---------- */
+  function table(id, cols, rows){
+    const t = document.getElementById(id);
+    const head = el2("thead"); const hr = el2("tr");
+    cols.forEach(c=>{ const th = el2("th"); th.textContent = c; hr.appendChild(th); });
+    head.appendChild(hr); t.appendChild(head);
+    const tb = el2("tbody");
+    rows.forEach(r=>{
+      const tr = el2("tr");
+      r.forEach((c,i)=>{
+        const td = el2("td");
+        if(typeof c === "object"){ td.innerHTML = c.t; if(c.cls) td.className = c.cls; }
+        else td.innerHTML = c;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+  }
+  function el2(tag){ return document.createElement(tag); }
+  table("deid-table", D.deidTable.cols, D.deidTable.rows);
+  table("model-table", D.modelTable.cols, D.modelTable.rows);
+  document.getElementById("calib-text").innerHTML = D.calibText;
+  document.getElementById("cap-extraction").innerHTML = D.caps.extraction;
+  document.getElementById("cap-roc").innerHTML = D.caps.roc;
+  document.getElementById("cap-capture").innerHTML = D.caps.capture;
+  document.getElementById("cap-equity").innerHTML = D.caps.equity;
+
+  /* ---------- grouped bars: extraction ---------- */
+  (function(){
+    const W = 520, H = 300, L = 46, R = 12, T = 14, B = 54;
+    const svg = el("svg", {viewBox:`0 0 ${W} ${H}`, role:"img",
+      "aria-label":"Extraction macro F1 by tier, split by whether the phrasing was seen in training"});
+    const iw = W-L-R, ih = H-T-B;
+    const y = v => T + ih - v*ih;
+    [0,.25,.5,.75,1].forEach(g=>{
+      svg.appendChild(el("line",{x1:L,x2:W-R,y1:y(g),y2:y(g),class:"axis"}));
+      svg.appendChild(el("text",{x:L-8,y:y(g)+3.5,"text-anchor":"end"}, g.toFixed(2)));
+    });
+    const groups = D.extraction;
+    const gw = iw/groups.length, bw = 30, gap = 2;
+    groups.forEach((g,i)=>{
+      const cx = L + gw*i + gw/2;
+      svg.appendChild(el("text",{x:cx,y:H-B+20,"text-anchor":"middle"}, g.tier));
+      svg.appendChild(el("text",{x:cx,y:H-B+34,"text-anchor":"middle"}, g.sub));
+      [["seen","var(--s1)"],["unseen","var(--s2)"]].forEach(([k,c],j)=>{
+        const x = cx - bw - gap/2 + j*(bw+gap);
+        const v = g[k];
+        if(v == null){
+          svg.appendChild(el("rect",{x, y:y(1), width:bw, height:ih, fill:"none",
+            stroke:"var(--rule)", "stroke-dasharray":"3 3"}));
+          if(j===1) svg.appendChild(el("text",{x:cx, y:y(.5), "text-anchor":"middle"}, "not run"));
+          return;
+        }
+        const h = Math.max(v*ih, 2);
+        const r = el("rect",{x, y:y(v), width:bw, height:h, fill:c, rx:4});
+        hover(r, `<b>${g.tier}</b><br>${k==="seen"?"seen phrasing":"held-out phrasing"}<br>macro F1 ${fmt(v)}`);
+        svg.appendChild(r);
+        svg.appendChild(el("text",{x:x+bw/2, y:y(v)-6, "text-anchor":"middle", class:"val"}, fmt(v)));
+      });
+    });
+    svg.appendChild(el("line",{x1:L,x2:W-R,y1:y(0),y2:y(0),class:"axis"}));
+    document.getElementById("chart-extraction").appendChild(svg);
+  })();
+
+  /* ---------- ROC ---------- */
+  (function(){
+    const W = 520, H = 330, L = 44, R = 14, T = 14, B = 42;
+    const svg = el("svg",{viewBox:`0 0 ${W} ${H}`, role:"img",
+      "aria-label":"ROC curves for the structured, extracted and oracle feature sets"});
+    const iw = W-L-R, ih = H-T-B;
+    const x = v => L + v*iw, y = v => T + ih - v*ih;
+    [0,.25,.5,.75,1].forEach(g=>{
+      svg.appendChild(el("line",{x1:L,x2:W-R,y1:y(g),y2:y(g),class:"axis"}));
+      svg.appendChild(el("text",{x:L-8,y:y(g)+3.5,"text-anchor":"end"}, g.toFixed(2)));
+      svg.appendChild(el("text",{x:x(g),y:H-B+18,"text-anchor":"middle"}, g.toFixed(2)));
+    });
+    svg.appendChild(el("line",{x1:x(0),y1:y(0),x2:x(1),y2:y(1),
+      stroke:"var(--grid)","stroke-dasharray":"3 4"}));
+    svg.appendChild(el("text",{x:L+iw/2,y:H-6,"text-anchor":"middle"},"false positive rate"));
+    D.roc.forEach(s=>{
+      const d = s.fpr.map((f,i)=>`${i?"L":"M"}${x(f).toFixed(1)},${y(s.tpr[i]).toFixed(1)}`).join("");
+      const p = el("path",{d, fill:"none", stroke:s.color, "stroke-width":2.2,
+        "stroke-linejoin":"round"});
+      hover(p, `<b>${s.name}</b><br>AUROC ${fmt(s.auroc)}<br>95% CI ${fmt(s.ci[0])}–${fmt(s.ci[1])}`);
+      svg.appendChild(p);
+    });
+    const lg = document.getElementById("legend-roc");
+    lg.innerHTML = D.roc.map(s=>
+      `<span><i style="background:${s.color}"></i>${s.name} · ${fmt(s.auroc)}</span>`).join("");
+    document.getElementById("chart-roc").appendChild(svg);
+  })();
+
+  /* ---------- capture bars ---------- */
+  (function(){
+    const W = 520, H = 330, L = 120, R = 60, T = 22, B = 34;
+    const svg = el("svg",{viewBox:`0 0 ${W} ${H}`, role:"img",
+      "aria-label":"Share of readmissions caught when the top 10 percent of discharges are reviewed"});
+    const iw = W-L-R;
+    const max = 0.35;
+    const rows = D.capture;
+    const rh = (H-T-B)/rows.length;
+    rows.forEach((r,i)=>{
+      const cy = T + rh*i + rh/2;
+      svg.appendChild(el("text",{x:L-12,y:cy+4,"text-anchor":"end"}, r.name));
+      const w = Math.max(r.v/max*iw, 2);
+      const bar = el("rect",{x:L, y:cy-13, width:w, height:26, fill:r.color, rx:4});
+      hover(bar, `<b>${r.name}</b><br>${pct(r.v)} of readmissions caught<br>precision ${fmt(r.prec,3)} · ${fmt(r.lift,2)}× lift`);
+      svg.appendChild(bar);
+      svg.appendChild(el("text",{x:L+w+10,y:cy+4,class:"val"}, pct(r.v)));
+    });
+    svg.appendChild(el("line",{x1:L,x2:L,y1:T,y2:H-B,class:"axis"}));
+    svg.appendChild(el("text",{x:L,y:H-12},"share of true 30-day readmissions in the reviewed 10%"));
+    document.getElementById("chart-capture").appendChild(svg);
+  })();
+
+  /* ---------- equity dumbbell ---------- */
+  (function(){
+    const W = 900, H = 310, L = 92, R = 70, T = 26, B = 56;
+    const svg = el("svg",{viewBox:`0 0 ${W} ${H}`, role:"img",
+      "aria-label":"Sensitivity by age band under a global threshold versus per-group thresholds"});
+    const iw = W-L-R;
+    const max = 0.5;
+    const x = v => L + v/max*iw;
+    const rows = D.equity;
+    const rh = (H-T-B)/rows.length;
+    [0,.1,.2,.3,.4,.5].forEach(g=>{
+      svg.appendChild(el("line",{x1:x(g),x2:x(g),y1:T-8,y2:H-B,class:"axis"}));
+      svg.appendChild(el("text",{x:x(g),y:H-B+18,"text-anchor":"middle"}, (g*100)+"%"));
+    });
+    rows.forEach((r,i)=>{
+      const cy = T + rh*i + rh/2;
+      svg.appendChild(el("text",{x:L-14,y:cy+4,"text-anchor":"end"}, r.group));
+      svg.appendChild(el("line",{x1:x(r.global),x2:x(r.pergroup),y1:cy,y2:cy,
+        stroke:"var(--rule)","stroke-width":3,"stroke-linecap":"round"}));
+      [["global","var(--s2)"],["pergroup","var(--s1)"]].forEach(([k,c])=>{
+        const c1 = el("circle",{cx:x(r[k]),cy,r:6,fill:c,stroke:"var(--surface)","stroke-width":2});
+        hover(c1, `<b>${r.group}</b> · n=${r.n}<br>${k==="global"?"global threshold":"per-group threshold"}<br>sensitivity ${pct(r[k])}<br>event rate ${pct(r.event)}`);
+        svg.appendChild(c1);
+      });
+      const dx = Math.abs(r.pergroup-r.global);
+      svg.appendChild(el("text",{x:W-R+10,y:cy+4,class:"val"}, (r.pergroup>r.global?"+":"−")+pct(dx)));
+    });
+    svg.appendChild(el("text",{x:L,y:H-8},"share of that band's readmissions surfaced for outreach"));
+    document.getElementById("chart-equity").appendChild(svg);
+  })();
+})();
+</script>

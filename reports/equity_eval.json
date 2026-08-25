@@ -1,0 +1,193 @@
+{
+  "score": "p_extracted",
+  "capacity": 0.1,
+  "policies": {
+    "global": {
+      "n_flagged": 362,
+      "recall": 0.2626,
+      "precision": 0.4475
+    }
+  },
+  "by_slice": {
+    "age_band": {
+      "groups": [
+        {
+          "group": "55-64",
+          "n": 801,
+          "event_rate": 0.1223,
+          "global_flag_rate": 0.0499,
+          "global_sensitivity": 0.1327,
+          "pergroup_sensitivity": 0.2857
+        },
+        {
+          "group": "65-74",
+          "n": 1093,
+          "event_rate": 0.1537,
+          "global_flag_rate": 0.0714,
+          "global_sensitivity": 0.2024,
+          "pergroup_sensitivity": 0.256
+        },
+        {
+          "group": "75-84",
+          "n": 815,
+          "event_rate": 0.2147,
+          "global_flag_rate": 0.1509,
+          "global_sensitivity": 0.3429,
+          "pergroup_sensitivity": 0.2286
+        },
+        {
+          "group": "85+",
+          "n": 447,
+          "event_rate": 0.2752,
+          "global_flag_rate": 0.2506,
+          "global_sensitivity": 0.4309,
+          "pergroup_sensitivity": 0.2033
+        },
+        {
+          "group": "<55",
+          "n": 467,
+          "event_rate": 0.1135,
+          "global_flag_rate": 0.0193,
+          "global_sensitivity": 0.0377,
+          "pergroup_sensitivity": 0.3208
+        }
+      ],
+      "global_sensitivity_spread": 0.3932,
+      "pergroup_sensitivity_spread": 0.1175,
+      "pergroup_overall": {
+        "n_flagged": 363,
+        "recall": 0.248,
+        "precision": 0.4215
+      }
+    },
+    "sex": {
+      "groups": [
+        {
+          "group": "F",
+          "n": 1825,
+          "event_rate": 0.1753,
+          "global_flag_rate": 0.1118,
+          "global_sensitivity": 0.275,
+          "pergroup_sensitivity": 0.2531
+        },
+        {
+          "group": "M",
+          "n": 1798,
+          "event_rate": 0.1652,
+          "global_flag_rate": 0.0879,
+          "global_sensitivity": 0.2492,
+          "pergroup_sensitivity": 0.2727
+        }
+      ],
+      "global_sensitivity_spread": 0.0258,
+      "pergroup_sensitivity_spread": 0.0196,
+      "pergroup_overall": {
+        "n_flagged": 362,
+        "recall": 0.2626,
+        "precision": 0.4475
+      }
+    },
+    "race_ethnicity": {
+      "groups": [
+        {
+          "group": "Asian",
+          "n": 446,
+          "event_rate": 0.1704,
+          "global_flag_rate": 0.1121,
+          "global_sensitivity": 0.3158,
+          "pergroup_sensitivity": 0.2632
+        },
+        {
+          "group": "Black or African American",
+          "n": 648,
+          "event_rate": 0.1559,
+          "global_flag_rate": 0.0895,
+          "global_sensitivity": 0.2277,
+          "pergroup_sensitivity": 0.2475
+        },
+        {
+          "group": "Hispanic or Latino",
+          "n": 1112,
+          "event_rate": 0.1879,
+          "global_flag_rate": 0.1178,
+          "global_sensitivity": 0.311,
+          "pergroup_sensitivity": 0.2727
+        },
+        {
+          "group": "Non-Hispanic White",
+          "n": 1225,
+          "event_rate": 0.1649,
+          "global_flag_rate": 0.0873,
+          "global_sensitivity": 0.2129,
+          "pergroup_sensitivity": 0.2277
+        },
+        {
+          "group": "Other / declined",
+          "n": 192,
+          "event_rate": 0.151,
+          "global_flag_rate": 0.0833,
+          "global_sensitivity": 0.2414,
+          "pergroup_sensitivity": 0.2759
+        }
+      ],
+      "global_sensitivity_spread": 0.1029,
+      "pergroup_sensitivity_spread": 0.0482,
+      "pergroup_overall": {
+        "n_flagged": 362,
+        "recall": 0.2528,
+        "precision": 0.4309
+      }
+    },
+    "insurance": {
+      "groups": [
+        {
+          "group": "Commercial",
+          "n": 709,
+          "event_rate": 0.1608,
+          "global_flag_rate": 0.086,
+          "global_sensitivity": 0.2368,
+          "pergroup_sensitivity": 0.2632
+        },
+        {
+          "group": "Dual eligible",
+          "n": 363,
+          "event_rate": 0.1625,
+          "global_flag_rate": 0.0992,
+          "global_sensitivity": 0.2373,
+          "pergroup_sensitivity": 0.2373
+        },
+        {
+          "group": "Medicaid",
+          "n": 746,
+          "event_rate": 0.2105,
+          "global_flag_rate": 0.1327,
+          "global_sensitivity": 0.3185,
+          "pergroup_sensitivity": 0.2484
+        },
+        {
+          "group": "Medicare",
+          "n": 1658,
+          "event_rate": 0.1586,
+          "global_flag_rate": 0.0893,
+          "global_sensitivity": 0.2471,
+          "pergroup_sensitivity": 0.2738
+        },
+        {
+          "group": "Uninsured",
+          "n": 147,
+          "event_rate": 0.1633,
+          "global_flag_rate": 0.1224,
+          "global_sensitivity": 0.25,
+          "pergroup_sensitivity": 0.1667
+        }
+      ],
+      "global_sensitivity_spread": 0.0817,
+      "pergroup_sensitivity_spread": 0.1071,
+      "pergroup_overall": {
+        "n_flagged": 363,
+        "recall": 0.2577,
+        "precision": 0.438
+      }
+    }
+  }
+}

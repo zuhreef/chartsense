@@ -1,0 +1,94 @@
+{
+  "templated": {
+    "n_notes": 6000,
+    "n_gold_identifiers": 92828,
+    "char_recall": 1.0,
+    "char_precision": 0.9984,
+    "relaxed_entity_recall": 1.0,
+    "note_leakage_rate": 0.0,
+    "per_type_recall": {
+      "ADDRESS": 1.0,
+      "AGE_90_PLUS": 1.0,
+      "DATE": 1.0,
+      "EMAIL": 1.0,
+      "HOSPITAL": 1.0,
+      "MEMBER_ID": 1.0,
+      "MRN": 1.0,
+      "NAME": 1.0,
+      "PHONE": 1.0,
+      "PROVIDER": 1.0,
+      "SSN": 1.0,
+      "URL": 1.0
+    },
+    "per_type_support": {
+      "ADDRESS": 6000,
+      "AGE_90_PLUS": 434,
+      "DATE": 18000,
+      "EMAIL": 6000,
+      "HOSPITAL": 6000,
+      "MEMBER_ID": 6000,
+      "MRN": 6000,
+      "NAME": 12000,
+      "PHONE": 12000,
+      "PROVIDER": 18000,
+      "SSN": 1294,
+      "URL": 1100
+    }
+  },
+  "adversarial_dev": {
+    "n_notes": 200,
+    "n_gold_identifiers": 2096,
+    "char_recall": 0.5261,
+    "char_precision": 0.9936,
+    "relaxed_entity_recall": 0.5224,
+    "note_leakage_rate": 0.99,
+    "per_type_recall": {
+      "ADDRESS": 1.0,
+      "DATE": 0.3763,
+      "EMAIL": 1.0,
+      "HOSPITAL": 0.6125,
+      "MRN": 0.235,
+      "NAME": 0.194,
+      "PHONE": 0.4174,
+      "PROVIDER": 1.0
+    },
+    "per_type_support": {
+      "ADDRESS": 102,
+      "DATE": 473,
+      "EMAIL": 53,
+      "HOSPITAL": 289,
+      "MRN": 200,
+      "NAME": 464,
+      "PHONE": 115,
+      "PROVIDER": 400
+    }
+  },
+  "adversarial_heldout": {
+    "n_notes": 600,
+    "n_gold_identifiers": 6236,
+    "char_recall": 0.5389,
+    "char_precision": 0.9942,
+    "relaxed_entity_recall": 0.5313,
+    "note_leakage_rate": 0.995,
+    "per_type_recall": {
+      "ADDRESS": 1.0,
+      "DATE": 0.4265,
+      "EMAIL": 1.0,
+      "HOSPITAL": 0.6465,
+      "MRN": 0.2267,
+      "NAME": 0.1682,
+      "PHONE": 0.3994,
+      "PROVIDER": 1.0
+    },
+    "per_type_support": {
+      "ADDRESS": 277,
+      "DATE": 1402,
+      "EMAIL": 183,
+      "HOSPITAL": 843,
+      "MRN": 600,
+      "NAME": 1373,
+      "PHONE": 358,
+      "PROVIDER": 1200
+    }
+  }
+}

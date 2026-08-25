@@ -1,0 +1,94 @@
+{
+  "templated": {
+    "n_notes": 12000,
+    "n_gold_identifiers": 185617,
+    "char_recall": 1.0,
+    "char_precision": 0.9983,
+    "relaxed_entity_recall": 1.0,
+    "note_leakage_rate": 0.0,
+    "per_type_recall": {
+      "ADDRESS": 1.0,
+      "AGE_90_PLUS": 1.0,
+      "DATE": 1.0,
+      "EMAIL": 1.0,
+      "HOSPITAL": 1.0,
+      "MEMBER_ID": 1.0,
+      "MRN": 1.0,
+      "NAME": 1.0,
+      "PHONE": 1.0,
+      "PROVIDER": 1.0,
+      "SSN": 1.0,
+      "URL": 1.0
+    },
+    "per_type_support": {
+      "ADDRESS": 12000,
+      "AGE_90_PLUS": 872,
+      "DATE": 36000,
+      "EMAIL": 12000,
+      "HOSPITAL": 12000,
+      "MEMBER_ID": 12000,
+      "MRN": 12000,
+      "NAME": 24000,
+      "PHONE": 24000,
+      "PROVIDER": 36000,
+      "SSN": 2540,
+      "URL": 2205
+    }
+  },
+  "adversarial_dev": {
+    "n_notes": 200,
+    "n_gold_identifiers": 2096,
+    "char_recall": 0.9926,
+    "char_precision": 0.9966,
+    "relaxed_entity_recall": 1.0,
+    "note_leakage_rate": 0.0,
+    "per_type_recall": {
+      "ADDRESS": 1.0,
+      "DATE": 1.0,
+      "EMAIL": 1.0,
+      "HOSPITAL": 1.0,
+      "MRN": 1.0,
+      "NAME": 1.0,
+      "PHONE": 1.0,
+      "PROVIDER": 1.0
+    },
+    "per_type_support": {
+      "ADDRESS": 102,
+      "DATE": 473,
+      "EMAIL": 53,
+      "HOSPITAL": 289,
+      "MRN": 200,
+      "NAME": 464,
+      "PHONE": 115,
+      "PROVIDER": 400
+    }
+  },
+  "adversarial_heldout": {
+    "n_notes": 600,
+    "n_gold_identifiers": 6236,
+    "char_recall": 0.9915,
+    "char_precision": 0.9968,
+    "relaxed_entity_recall": 1.0,
+    "note_leakage_rate": 0.0,
+    "per_type_recall": {
+      "ADDRESS": 1.0,
+      "DATE": 1.0,
+      "EMAIL": 1.0,
+      "HOSPITAL": 1.0,
+      "MRN": 1.0,
+      "NAME": 1.0,
+      "PHONE": 1.0,
+      "PROVIDER": 1.0
+    },
+    "per_type_support": {
+      "ADDRESS": 277,
+      "DATE": 1402,
+      "EMAIL": 183,
+      "HOSPITAL": 843,
+      "MRN": 600,
+      "NAME": 1373,
+      "PHONE": 358,
+      "PROVIDER": 1200
+    }
+  }
+}

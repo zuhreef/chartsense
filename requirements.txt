@@ -1,0 +1,8 @@
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.3
+pydantic>=2.5
+matplotlib>=3.7
+pytest>=7.4
+# optional, only for the LLM extraction tier:
+# anthropic>=0.40
