@@ -29,11 +29,16 @@ NICKNAMES = {"Beatriz": "Bea", "Marcus": "Marc", "Angela": "Angie", "Walter": "W
 
 
 def _date_str(d: date, style: int) -> str:
+    """Five date renderings a chart might use.
+
+    Day and month are un-padded by hand rather than with ``%-d`` / ``%-m``:
+    those are a glibc extension and raise ``ValueError`` on Windows.
+    """
     return [
         d.strftime("%m/%d/%Y"),
-        d.strftime("%B %-d, %Y"),
+        f"{d.strftime('%B')} {d.day}, {d.year}",
         d.strftime("%Y-%m-%d"),
-        d.strftime("%-m-%-d-%y"),
+        f"{d.month}-{d.day}-{d.strftime('%y')}",
         d.strftime("%d %b %Y"),
     ][style]
 
